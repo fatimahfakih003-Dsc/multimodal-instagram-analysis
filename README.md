@@ -90,3 +90,85 @@ manually by the student.
 Under development. Installation instructions,
 execution commands and remaining experimental
 results will be added during final integration.
+
+## Speech Pipeline — Installation and Execution
+
+### Requirements
+
+- Python 3.10 or higher
+- FFmpeg
+- GPU recommended
+- Internet connection for the initial model download
+
+### Install dependencies
+
+Run the following command from the repository root:
+
+```bash
+python -m pip install -r requirements_member_c.txt
+```
+
+### Required input files
+
+Place the five WAV recordings and manual reference
+transcriptions in the following directories:
+
+```text
+data/
+├── audio/
+│   ├── R001.wav
+│   ├── R002.wav
+│   ├── R003.wav
+│   ├── R004.wav
+│   └── R005.wav
+└── gold_transcripts/
+    ├── R001.txt
+    ├── R002.txt
+    ├── R003.txt
+    ├── R004.txt
+    └── R005.txt
+```
+
+### Transcribe a single recording
+
+```bash
+python src/speech/run_speech.py data/audio/R001.wav
+```
+
+### Transcribe all recordings
+
+```bash
+python src/speech/batch_speech.py
+```
+
+### Evaluate speech recognition
+
+After batch transcription, run:
+
+```bash
+python src/evaluation/run_evaluation.py
+```
+
+### Generated outputs
+
+- outputs/batch_test/transcripts/ — Predictions and metadata.
+- outputs/batch_test/tables/ — Evaluation metrics.
+- logs/pipeline.log — Execution logs.
+
+### Reproducibility
+
+- Model: openai/whisper-large-v3
+- Language: Arabic (explicitly configured)
+- Random seed: 42 for the standalone pipeline
+- Evaluation library: JiWER
+- Experimental GPU: NVIDIA Tesla T4
+
+The standalone evaluation reproduced the original
+notebook metrics to two decimal places.
+
+| Metric | Result |
+|--------|--------|
+| Overall WER | 45.15% |
+| Overall CER | 17.26% |
+| Standalone transcription time | 163.63 seconds |
+| Successfully processed recordings | 5/5 |
