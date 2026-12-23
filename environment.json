@@ -1,0 +1,13 @@
+{
+    "python_version": "3.13.18",
+    "pandas": "2.2.3",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "jiwer": "4.0.0",
+    "apify-client": "3.6.1",
+    "accelerate": "1.16.0",
+    "model": "openai/whisper-large-v3",
+    "language": "ar",
+    "gpu_available": true,
+    "gpu_name": "Tesla T4"
+}
