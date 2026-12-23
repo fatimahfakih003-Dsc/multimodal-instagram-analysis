@@ -1,0 +1,30 @@
+# API keys and secrets
+.env
+.env.*
+!.env.example
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Notebook temporary files
+.ipynb_checkpoints/
+
+# Raw and sensitive data
+data/raw/
+data/videos/
+data/reels_metadata.csv
+data/reels_metadata.json
+
+# Execution logs
+logs/
+*.log
+
+# Model cache
+.cache/
+
+# Operating system files
+.DS_Store
+Thumbs.db
