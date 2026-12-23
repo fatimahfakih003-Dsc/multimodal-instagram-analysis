@@ -1,6 +1,0 @@
-track_id,duration_s,detected_language,model_size,processing_time_s
-R001,68.01,ar,large-v3,33.25
-R002,81.34,ar,large-v3,23.21
-R003,94.67,ar,large-v3,35.32
-R004,112.04,ar,large-v3,50.81
-R005,161.73,ar,large-v3,31.85
