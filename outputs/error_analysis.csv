@@ -1,0 +1,235 @@
+track_id,error_type,reference,prediction
+R001,substitute,وهيدي الصوؤة اللي رح فرجيكن,وهذه الصورة التي سوف اريكم
+R001,substitute,استفزتني,استفزتت
+R001,insert,,لكن
+R001,substitute,بس بنفس,في نفس
+R001,substitute,ناطر هيدي,انتظر هذه
+R001,substitute,هيدا الفيدي لفرجي,هذا الفيديو لفرج
+R001,substitute,اللي رح,الذي سيفعل
+R001,delete,يفل,
+R001,substitute,مثل ما,كما ترون
+R001,delete,شايفين,
+R001,substitute,يوصل,يصل
+R001,substitute,هيدي,هذه
+R001,substitute,اصحاب,صاحب
+R001,substitute,مننزل,ننزل
+R001,substitute,هدوئنا,هدوءنا
+R001,substitute,هيدي,هيد
+R001,substitute,النا وانه,قلنا وانو
+R001,substitute,وين,وان
+R001,substitute,ف,فعاد
+R001,delete,ع قد,
+R001,substitute,ضايقتني,ديعتني
+R001,substitute,ع,عاد
+R001,delete,قد,
+R001,insert,,انا
+R001,substitute,هيدي,هيد
+R001,substitute,اللي,لارجع
+R001,delete,ارجع,
+R001,substitute,الليطاني القعدة,الليطانة العادة
+R001,substitute,قاعدها,قاعدة
+R001,substitute,قعدتها,قاعدتها
+R001,insert,,من دحر ان شاء
+R001,substitute,مندحر اي وما,الله بيدربوناش ما
+R001,substitute,طريان,طيران
+R001,substitute,على,عجنبي
+R001,delete,جنبي,
+R001,substitute,هيدي,هيد
+R001,substitute,لالنا,لقلنا
+R001,delete,وحتضل,
+R001,substitute,اجا,جاء
+R001,insert,,و سنة
+R001,substitute,وسنة وعشرة,و عشرة
+R001,substitute,ونحنا ح نبقى,و نحنا حنبقى
+R001,delete,حلوة,
+R001,substitute,في,فيه
+R002,substitute,منذكر,نتذكر
+R002,substitute,بلغ,بلق
+R002,substitute,باقر,باكر
+R002,insert,,تاع
+R002,substitute,تعا باقر تزعلش,باكر انت ازعلش
+R002,substitute,ليكو الخضار,هيكل خضار
+R002,substitute,ليكو الشجرة كيف غطت البيت,هيكل شجرك بغطة البت هيكل
+R002,delete,ليكو,
+R002,substitute,اوووه بس,اوه سبدنا
+R002,delete,بدنا,
+R002,substitute,ليكو,هيكل
+R002,substitute,والقعدة,والقعدي
+R002,substitute,حقا,حق
+R002,insert,,حق حق
+R002,substitute,حقا مليار واربع تالاف شهيد وبيوت هيدي,امليار و 4000 شهاد و بيوت هادي
+R002,delete,اه,
+R002,insert,,شهدائنا
+R002,substitute,شهداءنا وهنيئا,و هنيئا
+R002,substitute,راحو فدونا كرمال,راحوا خدونا كرمان
+R002,substitute,هل,هالقاعدة
+R002,delete,قعدة,
+R002,substitute,هيدا,هادا
+R002,substitute,اند,انتوب
+R002,delete,توب,
+R002,substitute,عرف انه,عارف انو
+R002,substitute,اطلاق نار وين,اطلقنا عليه اين
+R002,substitute,هل قعدة هاي,هالقاعدة اهي هن
+R002,delete,هني,
+R002,substitute,هيلو,نتذكر
+R002,delete,رفقاتي منذكر,
+R002,substitute,تقترب,تخترب
+R002,substitute,بلغ,بلق
+R002,insert,,القضايا
+R002,substitute,وقذائف,في
+R002,delete,يييي,
+R003,substitute,عمر,اعمر
+R003,substitute,كثير,كتير
+R003,substitute,وهو بوج هيدا القاطع,اول موجود بهذا النقطة
+R003,substitute,بعد,هاتي
+R003,delete,في,
+R003,substitute,الكبير,الكبيرة
+R003,delete,بدي,
+R003,insert,,هم
+R003,substitute,منوقعها,وقع
+R003,substitute,فايتين,فاتين
+R003,substitute,بعد,فاد
+R003,substitute,ليك,لك
+R003,substitute,احفرلها,احفرها
+R003,substitute,مبين,الباقين
+R003,insert,,من
+R003,substitute,شلناها,فشلناها
+R003,substitute,وساق,الوساق
+R003,substitute,وشوي هلق,وشوية انا
+R003,substitute,فايتين,فاتين
+R003,delete,اهه,
+R003,substitute,حفر,خفر
+R003,substitute,بدنا نفوت,ما ننفوت
+R003,substitute,بيكون,كون
+R003,substitute,عنا,عندنا
+R003,substitute,هلق,علاوة
+R003,substitute,بالارض دغري ما عمرت دغري,بالقرد مع عمارة دغرة كرمان
+R003,delete,كرمال,
+R003,substitute,تحس,الحس
+R003,substitute,ب,بشوب
+R003,delete,شوب,
+R003,substitute,بسقعة,بساقعة
+R003,substitute,ف انطروني بكرا,اا انتروني بكرة
+R003,insert,,شاء
+R003,substitute,شاءالله بدنا,الله ما
+R003,substitute,شغل,الشغل
+R003,substitute,كرمال,كرمان
+R003,substitute,هيدي,هيد
+R003,substitute,انه,انو
+R003,substitute,مزبوط منكون,مظبوط نكون
+R003,substitute,بكرا,بكرة
+R003,substitute,منرجع,نرجع
+R003,substitute,منبلش الشغل,نبلش بالشغل
+R004,insert,,سوف
+R004,substitute,عم برفع كلما,ارفع كل ما
+R004,substitute,بزيد حجار,بزيادة حشار
+R004,substitute,وهيدا,وهذا
+R004,insert,,الثاني
+R004,substitute,التاني لمحاولتي اني عمر,لما حاولت ان اعمر
+R004,substitute,وهيدي,وهذه
+R004,substitute,وبطلت تتحرك,بطلت اتحرك
+R004,insert,,ان
+R004,substitute,انه زيحها حركها,احاول ازيحها احركها
+R004,insert,,احركها
+R004,substitute,حركها لاضطريت,لا اضطريت
+R004,substitute,لنزل,لانزل
+R004,substitute,ل,لا
+R004,insert,,سوف
+R004,substitute,عم برفع كلما,ارفع كل ما
+R004,substitute,بزيد حجار عم زيد,بزيادة حشار امزيد احشار
+R004,delete,حجار,
+R004,substitute,هول عدد,اه العدد
+R004,substitute,عاملن,اعملها
+R004,substitute,ووقعها,وقع
+R004,substitute,كان,كانت
+R004,substitute,تشتي ف حطينا,تشطف هحطينا هذا
+R004,delete,هيدا,
+R004,substitute,بالغرفة,بالورفة
+R004,substitute,كثير,كتير
+R004,substitute,بعملن سريعين لتشوفو,بعملهم مسريعين لتشوفوا
+R004,insert,,اه
+R004,substitute,بدا تنشال,بده نشال
+R004,substitute,بدنا,ننظف
+R004,delete,ننضف,
+R004,substitute,التراب,الاضراب
+R004,substitute,كرمال,كرمان
+R004,substitute,حيط,حاية
+R004,substitute,نحط الحجارة,وحط الحجار
+R004,substitute,وسع,واسع
+R004,insert,,ميدة
+R004,substitute,قدام كرمال تون,الدام كرمان تكون
+R004,substitute,كرمال,كرمان
+R004,substitute,الحيط بهيدي,الحاية بهذه
+R004,substitute,صفت حجار,صفة الحجار
+R004,insert,,كل
+R004,substitute,كلما,ما
+R004,substitute,نصغر,نزغير
+R004,substitute,الحيط,الحاية
+R004,delete,ومن,
+R004,insert,,هذا
+R004,substitute,ها التعب بدها,الطعام يحتاج الى
+R004,insert,,وترويئة انظروا
+R004,substitute,وترويقة شوفولي منا مناقيش,لي انني لست مناقشة
+R004,substitute,الحطب,الحظر
+R004,delete,مع,
+R004,insert,,انظروا
+R004,substitute,شوفولي الماي الحلوة النضيفة,لي الماء الحلو والنظيف
+R004,insert,,المنظومين
+R004,substitute,المهضومين هون رجعت كفيت,هنا عدت مرة اخرى
+R004,substitute,عم نعمل الشيمينيه,نقوم بعمل الشمينة
+R004,insert,,الموعد الذي
+R004,substitute,الموقدة اللي بدها تكون بقلب,يجب ان يكون في قلب
+R004,substitute,عم حطلها الاساسات تعولاتا و,اضع لها اساسات طاولتها وهكذا
+R004,delete,وهيك,
+R004,substitute,عنا,لدينا
+R004,insert,,في اليوم الثاني
+R004,substitute,بتاني يوم ما تنسو تعملو,لا تنسوا ان تقوموا بعمل
+R004,insert,,لكي
+R004,substitute,لتشوفو,تروا
+R004,substitute,ح,سيصبح
+R004,delete,يصير,
+R005,delete,يا رب,
+R005,substitute,وهيدا,وهذا
+R005,insert,,طولت
+R005,substitute,طولتلكن,لكم
+R005,insert,,وتركت
+R005,substitute,وتركتلكن,لكم
+R005,substitute,كثير,كتير
+R005,substitute,تشوفو,تشوفوا
+R005,substitute,للاشيا,للاشياء
+R005,substitute,ح نعملها,حنعملها تابعوا
+R005,delete,تابعو,
+R005,substitute,تنسو,تنسوا
+R005,insert,,اشتركوا في القناة اشتركوا في القناة
+R005,substitute,يا رب حنعمل ابدايت,سوف نقوم بعمل تحديث
+R005,substitute,للي صرنا عاملينه نحنا,لما قمنا به نحن
+R005,insert,,قمنا
+R005,substitute,سكرنا هلق انا ما بدي كثير عليها,باغلاق المنزل لا اريد ان اعلي المنزل
+R005,substitute,هون,هنا
+R005,substitute,ح يكون,سيكون هناك
+R005,delete,في,
+R005,substitute,جاي,جاهز
+R005,delete,هيك نزول,
+R005,substitute,الماي اح,المي بكرة
+R005,delete,اح برا,
+R005,substitute,من,متل
+R005,delete,هون مثل,
+R005,substitute,هلق,هلا
+R005,substitute,منحط,ومنحط
+R005,substitute,الشادر,الشدر
+R005,substitute,بينقعد وهيدا,بنقعد هيدا
+R005,substitute,حيكون,هيكون
+R005,substitute,حيكون,هيكون
+R005,substitute,بهيدي,بهيدا
+R005,substitute,جاي مايلة,جاية ميلي
+R005,substitute,ماية,ميت
+R005,substitute,سندناها,سندنا
+R005,substitute,ومن,من
+R005,substitute,بكرا,بكرة
+R005,insert,,شاء
+R005,substitute,شاءالله منكون,الله هنكون
+R005,delete,على,
+R005,substitute,بكرا,بكرة
+R005,insert,,شاء
+R005,substitute,شاءالله منخلص,الله هنخلص
+R005,substitute,راد,رض
