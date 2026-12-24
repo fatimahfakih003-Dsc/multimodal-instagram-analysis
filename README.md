@@ -36,6 +36,7 @@ in South Lebanon.
 - PyTorch
 - Whisper large-v3
 - JiWER
+- VS code
 
 ## Dataset
 
