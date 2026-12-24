@@ -22,7 +22,7 @@ in South Lebanon.
 | Member | Responsibilities |
 |--------|------------------|
 | Member A | Comment collection, sentiment analysis and NER |
-| Member B | Image processing, YOLO and object detection |
+| Rim - Member B | Image processing, YOLO and object detection |
 | Fatima — Member C | Apify scraping, audio preprocessing, Whisper and speech evaluation |
 
 ## Technologies
