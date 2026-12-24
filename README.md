@@ -43,7 +43,7 @@ in South Lebanon.
 - Six Instagram reels.
 - Five selected Lebanese Arabic audio recordings.
 - Total audio duration: 517.79 seconds.
-- Text and image datasets under preparation.
+- At least 10 images collected from Instagram page url.
 
 ## Speech Recognition
 
