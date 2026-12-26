@@ -1,6 +1,112 @@
-
+"""Project 3 experiments. No model is loaded on import."""
+import json
+import time
+import wave
 from pathlib import Path
-from pydantic import BaseModel, ConfigDict
+from typing import Literal, Optional
+
+import pandas as pd
+from pydantic import BaseModel, ConfigDict, ValidationError
+
+from src.speech import TRACKS
+
+
+class GemmaClient:
+
+    def __init__(self, model_id="google/gemma-4-E2B-it"):
+
+        import torch
+        from transformers import AutoProcessor, AutoModelForMultimodalLM
+
+        if not torch.cuda.is_available():
+            raise RuntimeError("GPU unavailable")
+
+        self.model_id = model_id
+        self.processor = AutoProcessor.from_pretrained(model_id)
+
+        self.model = AutoModelForMultimodalLM.from_pretrained(
+            model_id,
+            dtype=torch.float16,
+            device_map="auto"
+        )
+
+        self.model.eval()
+
+    def generate_json(self, content):
+
+        import torch
+
+        start = time.perf_counter()
+
+        inputs = self.processor.apply_chat_template(
+            [{"role": "user", "content": content}],
+            tokenize=True,
+            return_dict=True,
+            return_tensors="pt",
+            add_generation_prompt=True,
+            enable_thinking=False
+        ).to(self.model.device, dtype=self.model.dtype)
+
+        with torch.inference_mode():
+            outputs = self.model.generate(
+                **inputs,
+                max_new_tokens=512,
+                do_sample=False
+            )
+
+        input_length = inputs["input_ids"].shape[-1]
+        generated = outputs[0][input_length:]
+
+        raw = self.processor.decode(
+            generated,
+            skip_special_tokens=True
+        )
+
+        torch.cuda.synchronize()
+        elapsed = time.perf_counter() - start
+
+        try:
+            prediction = json.loads(raw)
+            raw_json_valid = True
+
+        except json.JSONDecodeError:
+            cleaned = raw.strip()
+            cleaned = cleaned.removeprefix("```json")
+            cleaned = cleaned.removesuffix("```").strip()
+
+            prediction = json.loads(cleaned)
+            raw_json_valid = False
+
+        return {
+            "prediction": prediction,
+            "raw_json_valid": raw_json_valid,
+            "processing_time_s": elapsed,
+            "input_tokens": input_length,
+            "output_tokens": len(generated)
+        }
+
+
+
+class PredictionRecord(BaseModel):
+    sample_id: str
+    task: Literal[
+        "speech_transcription",
+        "sentiment",
+        "ner",
+        "image_analysis"
+    ]
+    model: str
+    method: Literal["specialized", "llm"]
+    prediction: Optional[dict] = None
+    processing_time_s: float
+    status: Literal["success", "error", "invalid_output"]
+    error: Optional[str] = None
+    raw_json_valid: Optional[bool] = None
+    input_tokens: Optional[int] = None
+    output_tokens: Optional[int] = None
+    estimated_cost_usd: Optional[float] = None
+
+
 
 
 class AudioPrediction(BaseModel):
@@ -48,3 +154,161 @@ Return only JSON with this structure:
         result["prediction"] = validated.model_dump()
 
         return result
+
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def make_segments(root=ROOT):
+    """Split at 30 seconds and verify that the original samples are preserved."""
+    audio_folder = root / "data/audio"
+    segments_folder = root / "data/audio_segments"
+
+    segments_folder.mkdir(parents=True, exist_ok=True)
+
+    segment_records = []
+
+    for track_id in TRACKS:
+        audio_path = audio_folder / f"{track_id}.wav"
+
+        with wave.open(str(audio_path), "rb") as source:
+
+            sample_rate = source.getframerate()
+            total_frames = source.getnframes()
+            chunk_size = 30 * sample_rate
+
+            for index, start in enumerate(
+                range(0, total_frames, chunk_size), start=1
+            ):
+
+                frame_count = min(chunk_size, total_frames - start)
+                frames = source.readframes(frame_count)
+
+                segment_id = f"{track_id}_S{index:02d}"
+                segment_path = segments_folder / f"{segment_id}.wav"
+
+                with wave.open(str(segment_path), "wb") as target:
+                    target.setnchannels(source.getnchannels())
+                    target.setsampwidth(source.getsampwidth())
+                    target.setframerate(sample_rate)
+                    target.writeframes(frames)
+
+                segment_records.append({
+                    "track_id": track_id,
+                    "segment_id": segment_id,
+                    "start_s": start / sample_rate,
+                    "end_s": (start + frame_count) / sample_rate,
+                    "duration_s": frame_count / sample_rate
+                })
+
+    df_segments = pd.DataFrame(segment_records)
+
+    df_segments.to_csv(
+        segments_folder / "manifest.csv",
+        index=False
+    )
+
+
+
+
+
+    for track_id, group in df_segments.groupby("track_id"):
+
+        original_path = audio_folder / f"{track_id}.wav"
+
+        with wave.open(str(original_path), "rb") as original:
+            original_frames = original.readframes(original.getnframes())
+
+        reconstructed_frames = bytearray()
+
+        for _, row in group.sort_values("start_s").iterrows():
+
+            segment_path = segments_folder / f"{row['segment_id']}.wav"
+
+            with wave.open(str(segment_path), "rb") as segment:
+
+                duration = segment.getnframes() / segment.getframerate()
+
+                assert duration <= 30
+
+                reconstructed_frames.extend(
+                    segment.readframes(segment.getnframes())
+                )
+
+        assert original_frames == reconstructed_frames
+
+        print(f"{track_id}: Integrity check successful")
+
+
+    return df_segments
+
+
+def run_segments(root=ROOT):
+
+    import torch
+
+    segments_dir = root / "data/audio_segments"
+    manifest = pd.read_csv(segments_dir / "manifest.csv")
+
+    output_dir = root / "outputs/gemma"
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    output_file = output_dir / "segment_predictions.jsonl"
+
+    completed = set()
+
+    if output_file.exists():
+        with open(output_file, encoding="utf-8") as file:
+            for line in file:
+                completed.add(json.loads(line)["segment_id"])
+
+    client = GemmaClient()
+
+    recognizer = GemmaSpeechRecognizer(
+        client,
+        root / "prompts/audio_prompt_v2.txt"
+    )
+
+    for row in manifest.itertuples(index=False):
+
+        if row.segment_id in completed:
+            print("Already processed:", row.segment_id)
+            continue
+
+        print("Processing:", row.segment_id)
+        start = time.perf_counter()
+
+        record = {
+            "track_id": row.track_id,
+            "segment_id": row.segment_id,
+            "model": client.model_id
+        }
+
+        try:
+            result = recognizer.transcribe_audio(
+                segments_dir / f"{row.segment_id}.wav"
+            )
+
+            record.update(result)
+            record["status"] = "success"
+
+        except torch.cuda.OutOfMemoryError:
+            raise
+
+        except Exception as error:
+
+            record.update({
+                "status": (
+                    "invalid_output"
+                    if isinstance(error, (ValidationError, json.JSONDecodeError))
+                    else "error"
+                ),
+                "prediction": None,
+                "error": type(error).__name__,
+                "processing_time_s": time.perf_counter() - start
+            })
+
+        with open(output_file, "a", encoding="utf-8") as file:
+            file.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+        print("Saved:", row.segment_id, record["status"])

@@ -28,3 +28,13 @@ logs/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+/archive/
+/data/**
+!/data/images/
+!/data/audio/
+!/data/gold/
+!/data/gold/transcripts/
+!/data/**/.gitkeep
+*.pt
+*.safetensors

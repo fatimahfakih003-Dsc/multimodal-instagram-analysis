@@ -1,0 +1,125 @@
+{
+  "img_0010.jpg": [
+    {
+      "label": "person",
+      "confidence": 0.9,
+      "bbox": [
+        118,
+        211,
+        699,
+        951
+      ],
+      "color": "gray",
+      "size": "large",
+      "position": "left"
+    },
+    {
+      "label": "orange",
+      "confidence": 0.5,
+      "bbox": [
+        835,
+        347,
+        1422,
+        842
+      ],
+      "color": "brown",
+      "size": "medium",
+      "position": "right"
+    },
+    {
+      "label": "apple",
+      "confidence": 0.49,
+      "bbox": [
+        260,
+        720,
+        525,
+        921
+      ],
+      "color": "black",
+      "size": "small",
+      "position": "left"
+    }
+  ],
+  "img_003.jpg": [
+    {
+      "label": "car",
+      "confidence": 0.74,
+      "bbox": [
+        452,
+        822,
+        625,
+        919
+      ],
+      "color": "black",
+      "size": "small",
+      "position": "center"
+    },
+    {
+      "label": "clock",
+      "confidence": 0.69,
+      "bbox": [
+        991,
+        138,
+        1027,
+        181
+      ],
+      "color": "gray",
+      "size": "small",
+      "position": "right"
+    },
+    {
+      "label": "boat",
+      "confidence": 0.35,
+      "bbox": [
+        900,
+        718,
+        1141,
+        791
+      ],
+      "color": "gray",
+      "size": "small",
+      "position": "right"
+    }
+  ],
+  "img_008.jpg": [
+    {
+      "label": "person",
+      "confidence": 0.94,
+      "bbox": [
+        6,
+        212,
+        276,
+        526
+      ],
+      "color": "brown",
+      "size": "medium",
+      "position": "left"
+    },
+    {
+      "label": "chair",
+      "confidence": 0.88,
+      "bbox": [
+        0,
+        504,
+        340,
+        788
+      ],
+      "color": "red",
+      "size": "medium",
+      "position": "left"
+    },
+    {
+      "label": "remote",
+      "confidence": 0.5,
+      "bbox": [
+        175,
+        508,
+        271,
+        540
+      ],
+      "color": "black",
+      "size": "small",
+      "position": "left"
+    }
+  ]
+}

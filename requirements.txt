@@ -1,0 +1,15 @@
+pandas>=2.2
+matplotlib>=3.8
+pillow
+jiwer>=4
+pydantic>=2
+apify-client>=3
+python-dotenv
+requests
+torch
+safetensors
+transformers>=5
+accelerate
+ultralytics
+librosa
+soundfile
