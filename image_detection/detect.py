@@ -25,7 +25,7 @@ def get_color(crop):  # the most common colour inside the box
         counts[name] = counts.get(name, 0) + 1
     return max(counts, key=counts.get)
 
-model = YOLO("yolo11n.pt")
+model = YOLO("yolo11m.pt")
 shutil.rmtree("outputs/annotated", ignore_errors=True)  # remove old results
 os.makedirs("outputs/annotated", exist_ok=True)
 results = {}
