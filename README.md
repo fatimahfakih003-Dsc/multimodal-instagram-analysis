@@ -13,163 +13,196 @@ This project investigates the use of artificial intelligence
 models for processing Lebanese Arabic social media content
 across three modalities: text, images and speech.
 
-The selected platform is Instagram, focusing on Lebanese
-Arabic vlogs documenting local life and experiences
-in South Lebanon.
+The Instagram sample includes Lebanese speech, comments on food and other topics, and Beirut Heritage photos. The modalities have separate sample IDs.
 
 ## Team Responsibilities
 
 | Member | Responsibilities |
 |--------|------------------|
-| Member A | Comment collection, sentiment analysis and NER |
-| Rim - Member B | Image processing, YOLO and object detection |
+| Zeinab - Member A | Comment collection, sentiment analysis and NER |
+| Reem - Member B | Image processing, YOLO and object detection |
 | Fatima — Member C | Apify scraping, audio preprocessing, Whisper and speech evaluation |
 
-## Technologies
+## Run from PowerShell
 
-- Python
-- Google Colab
-- Apify Python Client
-- Pandas
-- FFmpeg
-- Hugging Face Transformers
-- PyTorch
-- Whisper large-v3
-- JiWER
-- VS code
+Open a terminal in the repository root. Skip the first command if the virtual
+environment already exists. Use Python 3.10 or newer. Model libraries are large.
 
-## Dataset
+~~~powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe run_pipeline.py --task validate
+~~~
 
-- Six Instagram reels.
-- Five selected Lebanese Arabic audio recordings.
-- Total audio duration: 517.79 seconds.
-- At least 10 images collected from Instagram page url.
+The default task checks local inputs without calling an API or loading models.
+Use --help to list tasks. All paths are relative to the repository root.
 
-## Speech Recognition
+## Check the saved Project 1 results
 
-Audio recordings were converted to 16 kHz mono,
-16-bit PCM WAV format using FFmpeg.
+Run `python run_pipeline.py --task audit` after cloning this branch.
+This reads the cleaned comments, detailed predictions, entity rankings,
+selected photos, annotations, WAVs, gold transcripts and speech outputs.
+It checks alignment and recomputes speech error rates without downloading
+models or changing results. The branch includes the processed dataset and saved results.
+See the [report PDF](report/Project1.pdf), [report source](report/project1.md), [slides](report/Presentation.pdf) and [submission review](report/review.md).
 
-Whisper large-v3 was configured for Arabic transcription.
+## Repository layout
 
-Five complete manual reference transcriptions were
-prepared before model inference.
+~~~text
+README.md  requirements.txt  .env.example
+data/        comments.csv  images/  audio/  gold/
+prompts/     Project 3 transcription prompt
+src/         scraping/  text/  vision/  speech/  llm/  evaluation/
+run_pipeline.py
+outputs/     text_results.csv  image_objects.json  annotated/
+             transcripts/  tables/  figures/
+report/
+~~~
 
-## Preliminary Speech Evaluation Results
+Zeinab maintains src/text/, Reem maintains src/vision/ and Fatima maintains
+src/speech/ and speech evaluation. Shared Instagram collection is in src/scraping/.
 
-| Metric | Result |
-|--------|--------|
-| Word Error Rate | 45.15% |
-| Character Error Rate | 17.26% |
-| Total processing time | 174.44 seconds |
-| Successful transcriptions | 5/5 |
+## Zeinab's text pipeline (Task 1.1)
 
-These results were calculated after applying identical
-Arabic normalization rules to references and predictions.
+Start with the inputs you have. If data/comments.csv is already cleaned, skip
+straight to text. To reuse a previous raw export, put it under data/raw/ and
+substitute its filename in the first command. Each preparation processes one
+export and replaces data/comments.csv. Preserve any frozen dataset separately.
 
-## Data Privacy
+~~~powershell
+.\.venv\Scripts\python.exe run_pipeline.py --task prepare-comments --raw data/raw/scrape_test_4.json
+.\.venv\Scripts\python.exe run_pipeline.py --task text
+.\.venv\Scripts\python.exe run_pipeline.py --task text-report --samples
+~~~
 
-API credentials are excluded from version control.
-Only public content is used. Personal identifiers
-must be anonymized before dataset publication.
+Only if a fresh scrape is needed, use --task collect-comments with APIFY_TOKEN.
+The automly/instagram-comments-scraper actor receives eight reel URLs and a
+resultsLimit of 1200. The command prints the new JSON path to use with --raw.
 
-## AI Assistance Declaration
+Preprocessing removes empty, link-only, emoji-only and duplicate comments.
+It assigns anonymous user IDs, masks mentions and keeps Arabic normalization
+separate from the cleaned text used for inference. Input columns are comment_id,
+post_id, user_id, date, likes, text_normalized and text_clean. Review the
+anonymized data before sharing. Label the evaluation set before seeing predictions.
 
-ChatGPT and Claude were used to assist with project
-planning, code generation, debugging, technical
-explanations and documentation.
+Zeinab's analyzer uses AbdelrahmanAkl/arabic-sentiment-compass-arabert and
+CAMeL-Lab/bert-base-arabic-camelbert-mix-ner. It uses CUDA when available
+and otherwise CPU. To override its defaults, run the module directly.
 
-The team is responsible for reviewing, testing and
-understanding the generated code and interpreting
-the experimental results.
+~~~powershell
+.\.venv\Scripts\python.exe -m src.text.analyzer --input data/comments.csv --output outputs/text_results.csv --batch-size 32 --max-length 128 --seed 42
+~~~
 
-The speech reference transcriptions were prepared
-manually by the student.
+The text task saves three files under outputs/.
 
-## Project Status
+- text_results.csv contains comment_id, text, sentiment, sentiment_score and entities (a JSON list). The score is model confidence.
+- figures/sentiment_distribution.png shows positive, negative and neutral counts.
+- top_10_entities.json lists the ten most frequent PER, LOC and ORG mentions per type.
 
-Under development. Installation instructions,
-execution commands and remaining experimental
-results will be added during final integration.
+## Reem's vision experiment
 
-## Speech Pipeline — Installation and Execution
+[Vision implementation and design decisions](src/vision/README.md)
 
-### Requirements
+The original inputs are already included. To verify the image files, use a full Git clone. Run these commands from the project root after activating the environment.
 
-- Python 3.10 or higher
-- FFmpeg
-- GPU recommended
-- Internet connection for the initial model download
+~~~powershell
+python run_pipeline.py --task restore-images
+python run_pipeline.py --task compare-vision
+python run_pipeline.py --task vision
+~~~
 
-### Install dependencies
+The restore task reads Reem's commit 6418670 from local Git history. It verifies
+74 originals under data/raw/images and 16 selected images under data/images.
+It refuses to overwrite different files. Back up older datasets outside those
+folders first. The optional collect-images task is for a fresh collection only.
 
-Run the following command from the repository root:
+The comparison runs YOLO11n and YOLO11m on all originals using CPU, 640 px
+and confidence threshold 0.25. Use --task vision --model yolo11n or
+--model yolo11m to repeat just one experiment. Each has a separate directory
+in outputs/experiments. See outputs/tables/yolo_comparison.csv,
+outputs/tables/yolo_per_image.csv and outputs/figures/yolo_comparison.png.
+Coverage counts images with at least three distinct predicted labels.
+Confidence averages the three retained scores per accepted image, rounded
+individually to two decimals. Timing uses model inference only. A manual
+reference set is needed for precision. Avoid selecting Project 3 evaluation
+images based on one model's predictions.
 
-```bash
-python -m pip install -r requirements_member_c.txt
-```
+Default vision uses YOLO11m on the selected images.
 
-### Required input files
+## Included dataset
 
-Place the five WAV recordings and manual reference
-transcriptions in the following directories:
+This branch contains the 550 cleaned comments and their predictions, 74 original
+photos and 16 selected inputs, five WAV files, reference transcripts and the
+saved outputs for each model. Both YOLO experiments are under outputs/experiments.
+No scraping is needed for validation. Use a separate copy for fresh collection.
 
-```text
-data/
-├── audio/
-│   ├── R001.wav
-│   ├── R002.wav
-│   ├── R003.wav
-│   ├── R004.wav
-│   └── R005.wav
-└── gold_transcripts/
-    ├── R001.txt
-    ├── R002.txt
-    ├── R003.txt
-    ├── R004.txt
-    └── R005.txt
-```
+Comment and post IDs are local aliases shared by inputs and results. The text
+of one comment was redacted after inference to mask a possible phone number.
+Predictions reflect the original run. The data still includes public content,
+voices, images and names mentioned in comments. Review before redistributing.
+The raw Apify metadata and credentials are excluded.
 
-### Transcribe a single recording
+## Local inputs
 
-```bash
-python src/speech/run_speech.py data/audio/R001.wav
-```
+Keep IDs unchanged. New raw exports remain local. Annotated
+photos and predicted transcripts are unsuitable as raw inputs or gold labels.
 
-### Transcribe all recordings
+- data/comments.csv holds 500 or more cleaned, anonymized comments.
+- data/images/ holds original JPEG or PNG files with stable names such as img_002.jpg.
+  Use at least ten images with three distinct objects. Confirm the original
+  Beirut Heritage example fits the team's agreed topic before collecting.
+- data/audio/R001.wav through R005.wav are 16 kHz mono 16-bit PCM, 30 to 300 seconds.
+  Alternatively supply matching MP4 files in data/videos/ with FFmpeg on PATH.
+- data/gold/transcripts/R001.txt through R005.txt hold independent UTF-8 references.
+  Use full references for full-track scoring. Confirm label history with the team.
+- For optional paid acquisition only, copy .env.example to .env and set APIFY_TOKEN.
+  Use public content, anonymize usernames and keep secrets and raw files local.
+  Review saved outputs before committing.
 
-```bash
-python src/speech/batch_speech.py
-```
+## Command line
 
-### Evaluate speech recognition
+From the repository root run the input check first.
 
-After batch transcription, run:
+~~~powershell
+.\.venv\Scripts\python.exe run_pipeline.py --task validate
+~~~
 
-```bash
-python src/evaluation/run_evaluation.py
-```
+Replace validate with one of the following tasks. Model runs can download
+weights on first use and update the corresponding outputs. Only explicit collection tasks call Apify and may incur charges. The input check reports missing files with exit code 1.
 
-### Generated outputs
+| Task | Behavior |
+|---|---|
+| collect-comments | Downloads a new raw comments JSON via Apify |
+| prepare-comments | Cleans one local JSON file specified with --raw |
+| text-report | Rebuilds the chart and rankings from saved results. Add --samples for a reproducible spot check. |
+| collect-reels | Refreshes reel metadata and downloads missing selected videos |
+| collect-images | Requires --page followed by a public Instagram URL and an empty image folder |
+| segment | Project 3. Splits the five WAV files into verified 30-second chunks |
+| gemma | Project 3. Runs experimental transcription after segment |
+| vision | Writes outputs/image_objects.json and outputs/annotated/. Check the JSON for current filenames. Older annotations are retained. |
+| speech | Writes five UTF-8 files and transcripts.csv under outputs/transcripts/. Uses CPU or CUDA. |
+| evaluate | Scores Whisper against full gold tracks and updates outputs/tables/evaluation_metrics.csv. Also refreshes the corpus summary and aligned error spans. |
+| text | Runs sentiment and NER on data/comments.csv and generates the three outputs |
+| all | Runs text, vision and speech in order. |
 
-- outputs/batch_test/transcripts/ — Predictions and metadata.
-- outputs/batch_test/tables/ — Evaluation metrics.
-- logs/pipeline.log — Execution logs.
+## Reproducibility and Project 3
 
-### Reproducibility
+The December 27 local speech run used Whisper large-v3 with Arabic forced
+and seed 42. Corpus WER was 45.39% and CER was 17.47% over five recordings.
+The earlier Colab run reported 45.15% and 17.26% respectively. The evaluate
+task regenerates both evaluation_metrics.csv and whisper_overall.csv.
+environment.json describes the earlier environment. For the direct dependency
+versions installed during the local audit, see report/environment.txt.
+The audit did not test installation on a clean machine.
 
-- Model: openai/whisper-large-v3
-- Language: Arabic (explicitly configured)
-- Random seed: 42 for the standalone pipeline
-- Evaluation library: JiWER
-- Experimental GPU: NVIDIA Tesla T4
+Freeze sample IDs for both pipelines. Independently double-label at least
+150 comments, label the objects and attributes in the ten comparison images,
+and transcribe at least the first minute of each track before viewing predictions.
+Compare identical time intervals. The experimental Gemma runner needs CUDA
+and model access. It reads prompts/audio_prompt_v2.txt and resumes from
+outputs/gemma/segment_predictions.jsonl. Use a fresh output file if the dataset,
+model or prompt changes. Track aggregation, LLM text and vision, and the full
+comparison remain Project 3 work.
 
-The standalone evaluation reproduced the original
-notebook metrics to two decimal places.
-
-| Metric | Result |
-|--------|--------|
-| Overall WER | 45.15% |
-| Overall CER | 17.26% |
-| Standalone transcription time | 163.63 seconds |
-| Successfully processed recordings | 5/5 |
+AI assistance was used during text pipeline development, repository integration and offline testing. Record
+assistance and individual contributions in the final report.

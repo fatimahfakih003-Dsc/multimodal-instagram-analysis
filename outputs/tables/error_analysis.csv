@@ -1,4 +1,4 @@
-track_id,error_type,reference,prediction
+﻿track_id,error_type,reference,prediction
 R001,substitute,وهيدي الصوؤة اللي رح فرجيكن,وهذه الصورة التي سوف اريكم
 R001,substitute,استفزتني,استفزتت
 R001,insert,,لكن
@@ -188,6 +188,7 @@ R004,insert,,لكي
 R004,substitute,لتشوفو,تروا
 R004,substitute,ح,سيصبح
 R004,delete,يصير,
+R004,substitute,بس نخلص,عندما ننتهي
 R005,delete,يا رب,
 R005,substitute,وهيدا,وهذا
 R005,insert,,طولت

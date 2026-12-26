@@ -1,0 +1,2 @@
+model,tracks,WER_pct,CER_pct,processing_time_s
+openai/whisper-large-v3,5,45.39,17.47,1870.65
