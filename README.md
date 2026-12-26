@@ -103,6 +103,8 @@ The text task saves three files under outputs/.
 
 ## Reem's vision experiment
 
+[Vision implementation and design decisions](src/vision/README.md)
+
 Use a full Git clone. Run these commands from the project root after activating the environment.
 
 ~~~powershell
