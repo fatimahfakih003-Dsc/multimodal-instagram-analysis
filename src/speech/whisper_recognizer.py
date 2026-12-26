@@ -7,6 +7,7 @@ import wave
 from pathlib import Path
 
 import pandas as pd
+import soundfile as sf
 
 
 
@@ -21,8 +22,12 @@ class WhisperSpeechRecognizer:
 
         start = time.perf_counter()
 
+        # Read prepared WAVs directly so Transformers doesn't need FFmpeg.
+        samples, rate = sf.read(audio_path, dtype="float32")
+        if rate != 16000 or samples.ndim != 1:
+            raise ValueError(f"Expected 16 kHz mono audio in {audio_path}")
         result = self.pipeline(
-            audio_path,
+            samples,
             return_timestamps=True,
             generate_kwargs={
                 "language": "arabic",
