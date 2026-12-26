@@ -1,16 +1,16 @@
 # Project 1 submission review | 27 December 2026
 
-The checks below apply to the local integration branch. Re-run the validate and audit tasks after changing any dataset. Preserve the current results before running all three models again.
+The team confirmed the division of work, instructor access to the Notion workspace and suitability of Beirut Heritage as the image source. Student IDs remain private. Run the validate and audit tasks after changing any dataset.
 
-| Rubric item | Evidence | Remaining review |
-|---|---|---|
-| Acquisition, 15% | Python Apify actors, 550 comments, 74 originals, five WAVs | Confirm the approved topic includes the image source. Add dates, actor runs and actual charges to Notion. |
-| Text, 15% | Inputs aligned with 550 outputs, valid labels and scores, top-ten lists and chart | Check dialect examples and redact contact details before sharing. |
-| Images, 15% | 16 annotated photos, 48 objects, three attributes each, dynamic classes | Visually verify boxes, colors, sizes and positions. |
-| Speech, 10% | Five recordings pass format and duration checks. Saved scores reproduced from references. | Record who prepared the references and when. Refresh qualitative examples. |
-| Code and reproducibility, 20% | CLI, classes, validation, logging, dependency snapshot | Some helper methods still lack annotations and docstrings. Verify a clean installation and end-to-end execution. |
-| Teamwork, 10% | Reem and Fatima appear in local Git history | Check Zeinab's contributions and attribution. Each member should commit their own work. Verify shared Notion access and meeting records. |
-| Report and presentation, 15% | Draft, charts and demo plan | Add course details and IDs, documented costs and verified examples. Format and check the required 8-15 pages. Rehearse together. |
+| Rubric item | Review evidence |
+|---|---|
+| Acquisition, 15% | Eight comment sources, 74 original images and five full recordings. The Notion image log records 20 December 2026. Actual actor charges were unavailable. |
+| Text, 15% | 550 aligned IDs, verified rankings, chart and a seeded review of 15 comments. See C0224 and C0096 in the report. One possible phone number was masked after inference. |
+| Images, 15% | Visually inspected all 16 annotations. Recomputed color, size and position from the original crops for all 48 boxes. The tram and glass examples illustrate category ambiguity. |
+| Speech, 10% | All five WAVs pass format checks. Recomputed corpus and individual errors and refreshed word alignments. The Notion method describes manual transcription. Prediction exposure and dates remain unverified. |
+| Code, 20% | CLI, classes, dependency snapshot, logs, saved results and offline audit. The individual model runs were verified from their outputs. A fresh install and continuous all-task run remain untested. |
+| Team, 10% | Zeinab handled comments, Reem images and Fatima audio. Instructor access was confirmed by the team. Git history shows Fatima and Rim accounts. A commit under Zeinab's name could not be verified. |
+| Report and presentation, 15% | Eight-page report, presentation and timed demonstration plan. Rehearsal is a team task. |
 
 ## Live demo and presentation plan
 
@@ -22,8 +22,9 @@ The checks below apply to the local integration branch. Re-run the validate and 
 | 10-14 | Fatima | Play a short reviewed sample. Run python run_pipeline.py --task audit. Explain the R003 and R004 differences. |
 | 14-15 | Team | Summarize limitations and the independent evaluation plan. Allow five further minutes for questions. |
 
-## Release checklist
+## Before the oral exam
 
-- Keep raw data, user IDs, potential contact numbers, entity names and credentials off public slides. Share reviewed data and detailed outputs through the agreed private submission channel.
-- Verify gold-label independence. For Project 3, prepare 150 double-labelled comments, ten independently selected images and five reference transcripts with matching evaluation intervals. Keep prediction files hidden from annotators.
-- Review the pull request before merging. Tag the verified merged commit project1-v1.0 and create the comparison branch from that commit.
+- Rehearse the 15-minute demo and reserve five minutes for questions. Use the saved outputs for slow inference.
+- Reconcile Zeinab's Git attribution with her own work. Record actual Apify billing from the account dashboard if available. Never infer charges from an actor limit.
+- Keep identifiers off slides. The shared project includes voices, photos and entity names. Check access before distributing it further.
+- For Project 3, verify annotation independence or use unseen samples and independent readers. Prepare 150 double-labelled comments, ten independently chosen images and five transcript references covering matched intervals.

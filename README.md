@@ -13,9 +13,7 @@ This project investigates the use of artificial intelligence
 models for processing Lebanese Arabic social media content
 across three modalities: text, images and speech.
 
-The selected platform is Instagram, focusing on Lebanese
-Arabic vlogs documenting local life and experiences
-in South Lebanon.
+The Instagram sample includes Lebanese speech, comments on food and other topics, and Beirut Heritage photos. The modalities have separate sample IDs.
 
 ## Team Responsibilities
 
@@ -46,7 +44,7 @@ This reads the cleaned comments, detailed predictions, entity rankings,
 selected photos, annotations, WAVs, gold transcripts and speech outputs.
 It checks alignment and recomputes speech error rates without downloading
 models or changing results. The branch includes the processed dataset and saved results.
-See [the submission checklist](report/review.md) and [report draft](report/project1.md).
+See the [report PDF](report/Project1.pdf), [report source](report/project1.md), [slides](report/Presentation.pdf) and [submission review](report/review.md).
 
 ## Repository layout
 
@@ -183,7 +181,7 @@ weights on first use and update the corresponding outputs. Only explicit collect
 | gemma | Project 3. Runs experimental transcription after segment |
 | vision | Writes outputs/image_objects.json and outputs/annotated/. Check the JSON for current filenames. Older annotations are retained. |
 | speech | Writes five UTF-8 files and transcripts.csv under outputs/transcripts/. Uses CPU or CUDA. |
-| evaluate | Scores Whisper against full gold tracks and updates outputs/tables/evaluation_metrics.csv. The saved error analysis is historical. |
+| evaluate | Scores Whisper against full gold tracks and updates outputs/tables/evaluation_metrics.csv. Also refreshes the corpus summary and aligned error spans. |
 | text | Runs sentiment and NER on data/comments.csv and generates the three outputs |
 | all | Runs text, vision and speech in order. |
 

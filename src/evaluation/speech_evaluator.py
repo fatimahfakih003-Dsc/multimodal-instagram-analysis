@@ -3,7 +3,7 @@ import unicodedata
 import pandas as pd
 
 from pathlib import Path
-from jiwer import wer, cer
+from jiwer import wer, cer, process_words
 
 
 class SpeechEvaluator:
@@ -39,7 +39,7 @@ def normalize_arabic(text: str) -> str:
     return " ".join(text.split())
 
 
-def evaluate_speech(root=Path(__file__).resolve().parents[2]):
+def evaluate_speech(root: Path = Path(__file__).resolve().parents[2]) -> pd.DataFrame:
     """Evaluate all five speech recordings."""
 
 
@@ -60,6 +60,7 @@ def evaluate_speech(root=Path(__file__).resolve().parents[2]):
 
     evaluator = SpeechEvaluator()
 
+    errors = []
     results = []
     references = []
     predictions = []
@@ -83,6 +84,15 @@ def evaluate_speech(root=Path(__file__).resolve().parents[2]):
         references.append(ref)
         predictions.append(pred)
 
+        alignment = process_words(ref, pred)
+        for edit in alignment.alignments[0]:
+            if edit.type != "equal":
+                errors.append({
+                    "track_id": track_id,
+                    "error_type": edit.type,
+                    "reference": " ".join(alignment.references[0][edit.ref_start_idx:edit.ref_end_idx]),
+                    "prediction": " ".join(alignment.hypotheses[0][edit.hyp_start_idx:edit.hyp_end_idx]),
+                })
         scores = evaluator.evaluate(ref, pred)
 
         results.append({
@@ -102,6 +112,9 @@ def evaluate_speech(root=Path(__file__).resolve().parents[2]):
         index=False
     )
 
+    pd.DataFrame(errors, columns=["track_id", "error_type", "reference", "prediction"]).to_csv(
+        output_dir / "error_analysis.csv", index=False, encoding="utf-8-sig"
+    )
     print(df.round(2))
 
     summary = {
