@@ -2,8 +2,11 @@
 
 Collects public Instagram photos, detects objects with YOLO, and turns 3 different objects per photo into structured Python data.
 
-**Programming Languages for Data Science**, Lebanese University, 2026–2027
-**Instructor:** Dr. Hussein Hazimeh · **Project 1**, image part · **Author:** Rim Nasser.
+**Programming Languages for Data Science**,
+Lebanese University, 2026–2027
+**Instructor:** Dr. Hussein Hazimeh ·
+**Project 1**, image part ·
+**Author:** Rim Nasser.
 
 ## Contents
 [Architecture](#architecture) · [Setup](#setup) · [Usage](#usage) · [Technical details](#technical-details) · [Output](#output) · [Design decisions](#design-decisions) · [Results](#results) · [Troubleshooting](#troubleshooting) · [Limitations](#limitations)
