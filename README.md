@@ -41,11 +41,11 @@ Use --help to list tasks. All paths are relative to the repository root.
 
 ## Check the saved Project 1 results
 
-Run `python run_pipeline.py --task audit` after restoring the local files.
+Run `python run_pipeline.py --task audit` after cloning this branch.
 This reads the cleaned comments, detailed predictions, entity rankings,
 selected photos, annotations, WAVs, gold transcripts and speech outputs.
 It checks alignment and recomputes speech error rates without downloading
-models or changing results. A fresh clone alone lacks the private inputs.
+models or changing results. The branch includes the processed dataset and saved results.
 See [the submission checklist](report/review.md) and [report draft](report/project1.md).
 
 ## Repository layout
@@ -105,7 +105,7 @@ The text task saves three files under outputs/.
 
 [Vision implementation and design decisions](src/vision/README.md)
 
-Use a full Git clone. Run these commands from the project root after activating the environment.
+The original inputs are already included. To verify the image files, use a full Git clone. Run these commands from the project root after activating the environment.
 
 ~~~powershell
 python run_pipeline.py --task restore-images
@@ -129,14 +129,24 @@ individually to two decimals. Timing uses model inference only. A manual
 reference set is needed for precision. Avoid selecting Project 3 evaluation
 images based on one model's predictions.
 
-Default vision uses YOLO11m on the selected images. The team's text results
-and entity names stay local for privacy review. Only aggregate text counts
-are shared as a chart.
+Default vision uses YOLO11m on the selected images.
+
+## Included dataset
+
+This branch contains the 550 cleaned comments and their predictions, 74 original
+photos and 16 selected inputs, five WAV files, reference transcripts and the
+saved outputs for each model. Both YOLO experiments are under outputs/experiments.
+No scraping is needed for validation. Use a separate copy for fresh collection.
+
+Comment and post IDs are local aliases shared by inputs and results. The text
+of one comment was redacted after inference to mask a possible phone number.
+Predictions reflect the original run. The data still includes public content,
+voices, images and names mentioned in comments. Review before redistributing.
+The raw Apify metadata and credentials are excluded.
 
 ## Local inputs
 
-Git tracks empty input folders and ignores their contents. Create these folders as needed and restore
-the team's original samples from shared storage. Keep IDs unchanged. Annotated
+Keep IDs unchanged. New raw exports remain local. Annotated
 photos and predicted transcripts are unsuitable as raw inputs or gold labels.
 
 - data/comments.csv holds 500 or more cleaned, anonymized comments.
