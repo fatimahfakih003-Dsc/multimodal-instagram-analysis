@@ -1,0 +1,3 @@
+model,images,accepted,coverage_pct,mean_inference_ms,mean_retained_confidence
+yolo11n,74,20,27.027,48.5844,0.6242
+yolo11m,74,30,40.5405,245.8894,0.6774

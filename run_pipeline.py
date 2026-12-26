@@ -36,7 +36,7 @@ def validate(root=ROOT):
     return problems
 
 
-def run(task, page=None, raw=None, samples=False):
+def run(task, page=None, raw=None, samples=False, model=None):
     if task == "collect-comments":
         from src.scraping import collect_comments
         path = collect_comments(ROOT / "data/raw")
@@ -73,9 +73,18 @@ def run(task, page=None, raw=None, samples=False):
     if task in ("text", "all"):
         from src.text import TextAnalyzer
         TextAnalyzer().run(ROOT / "data/comments.csv", ROOT / "outputs/text_results.csv")
+    if task == "restore-images":
+        from src.vision.comparison import restore_images
+        restore_images(ROOT)
+    if task == "compare-vision":
+        from src.vision.comparison import compare_models
+        compare_models(ROOT)
     if task in ("vision", "all"):
         from src.vision import YoloDetector
-        YoloDetector().run()
+        if model:
+            YoloDetector(model).run(ROOT / "data/raw/images", ROOT / "outputs/experiments" / model)
+        else:
+            YoloDetector().run()
     if task in ("speech", "all"):
         from src.speech import run_batch
         print(run_batch())
@@ -92,12 +101,16 @@ if __name__ == "__main__":
     parser.add_argument("--task", default="validate",
                         choices=["collect-comments", "prepare-comments", "text-report",
                                  "collect-reels", "collect-images", "segment", "gemma",
-                                 "validate", "text", "vision", "speech", "all", "evaluate"])
+                                 "validate", "text", "vision", "compare-vision", "restore-images", "speech", "all", "evaluate"])
     parser.add_argument("--page", help="Public Instagram URL for collect-images")
     parser.add_argument("--raw", type=Path, help="JSON export for prepare-comments")
     parser.add_argument("--samples", action="store_true", help="Show 15 examples with text-report")
+    parser.add_argument("--model", choices=["yolo11n", "yolo11m"],
+                        help="Run vision on the full collection in a separate experiment folder")
     args = parser.parse_args()
+    if args.model and args.task != "vision":
+        parser.error("--model requires --task vision")
     try:
-        run(args.task, args.page, args.raw, args.samples)
+        run(args.task, args.page, args.raw, args.samples, args.model)
     except (FileNotFoundError, NotImplementedError, ImportError, ValueError, RuntimeError) as error:
         parser.exit(1, f"{error}\n")

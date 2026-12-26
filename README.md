@@ -22,7 +22,7 @@ in South Lebanon.
 | Member | Responsibilities |
 |--------|------------------|
 | Zeinab - Member A | Comment collection, sentiment analysis and NER |
-| Rim - Member B | Image processing, YOLO and object detection |
+| Reem - Member B | Image processing, YOLO and object detection |
 | Fatima — Member C | Apify scraping, audio preprocessing, Whisper and speech evaluation |
 
 ## Run from PowerShell
@@ -52,7 +52,7 @@ outputs/     text_results.csv  image_objects.json  annotated/
 report/
 ~~~
 
-Zeinab maintains src/text/, Rim maintains src/vision/ and Fatima maintains
+Zeinab maintains src/text/, Reem maintains src/vision/ and Fatima maintains
 src/speech/ and speech evaluation. Shared Instagram collection is in src/scraping/.
 
 ## Zeinab's text pipeline (Task 1.1)
@@ -91,6 +91,36 @@ The text task saves three files under outputs/.
 - text_results.csv contains comment_id, text, sentiment, sentiment_score and entities (a JSON list). The score is model confidence.
 - figures/sentiment_distribution.png shows positive, negative and neutral counts.
 - top_10_entities.json lists the ten most frequent PER, LOC and ORG mentions per type.
+
+## Reem's vision experiment
+
+Use a full Git clone. Run these commands from the project root after activating the environment.
+
+~~~powershell
+python run_pipeline.py --task restore-images
+python run_pipeline.py --task compare-vision
+python run_pipeline.py --task vision
+~~~
+
+The restore task reads Reem's commit 6418670 from local Git history. It verifies
+74 originals under data/raw/images and 16 selected images under data/images.
+It refuses to overwrite different files. Back up older datasets outside those
+folders first. The optional collect-images task is for a fresh collection only.
+
+The comparison runs YOLO11n and YOLO11m on all originals using CPU, 640 px
+and confidence threshold 0.25. Use --task vision --model yolo11n or
+--model yolo11m to repeat just one experiment. Each has a separate directory
+in outputs/experiments. See outputs/tables/yolo_comparison.csv,
+outputs/tables/yolo_per_image.csv and outputs/figures/yolo_comparison.png.
+Coverage counts images with at least three distinct predicted labels.
+Confidence averages the three retained scores per accepted image, rounded
+individually to two decimals. Timing uses model inference only. A manual
+reference set is needed for precision. Avoid selecting Project 3 evaluation
+images based on one model's predictions.
+
+Default vision uses YOLO11m on the selected images. The team's text results
+and entity names stay local for privacy review. Only aggregate text counts
+are shared as a chart.
 
 ## Local inputs
 

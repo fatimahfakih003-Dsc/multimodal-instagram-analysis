@@ -30,13 +30,17 @@ def get_color(crop):  # the most common colour inside the box
 class YoloDetector:
     """Choose three distinct labels and describe each bounding box."""
 
+    def __init__(self, model_name="yolo11m"):
+        self.model_name = model_name
+
     def run(self, images=ROOT / "data/images", output=ROOT / "outputs"):
         files = sorted(p for p in images.glob("*") if p.suffix.lower() in {".jpg", ".jpeg", ".png"})
         if not files:
             raise FileNotFoundError(f"No input images in {images}")
         from ultralytics import YOLO
 
-        model = YOLO("yolo11n.pt")
+        model = YOLO(f"{self.model_name}.pt")
+        self.metrics = []
         annotated = output / "annotated"
         annotated.mkdir(parents=True, exist_ok=True)
         results = {}
@@ -44,7 +48,7 @@ class YoloDetector:
             file = path.name
             image = Image.open(path).convert("RGB")
             width, height = image.size
-            result = model(image)[0]
+            result = model(image, imgsz=640, conf=0.25, device="cpu", verbose=False)[0]
 
             # keep only the clearest box of each type
             best = {}
@@ -52,6 +56,11 @@ class YoloDetector:
                 label = model.names[int(box.cls)]
                 if label not in best or float(box.conf) > float(result.boxes[best[label]].conf):
                     best[label] = i
+            self.metrics.append({
+                "model": self.model_name, "image": file, "labels": len(best),
+                "inference_ms": result.speed["inference"],
+                "accepted": len(best) >= 3,
+            })
             if len(best) < 3:
                 print(file, "skipped, fewer than three distinct labels")
                 continue
@@ -69,13 +78,12 @@ class YoloDetector:
                 ObjectClass = type(label.title().replace(" ", ""), (DetectedObject,), {})
                 obj = ObjectClass(label, round(float(box.conf), 2), (x1, y1, x2, y2),
                                   get_color(image.crop((x1, y1, x2, y2))), size, position)
-                print(obj)
                 objects.append(obj.to_dict())
 
             results[file] = objects
             result[keep].save(filename=str(annotated / file))  # draws the 3 boxes only
 
-        if not results:
+        if not results and output == ROOT / "outputs":
             raise ValueError("No images with three distinct detections.")
         with open(output / "image_objects.json", "w", encoding="utf-8") as f:
             json.dump(results, f, indent=2)
