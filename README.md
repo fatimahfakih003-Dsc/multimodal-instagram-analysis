@@ -39,6 +39,15 @@ py -m venv .venv
 The default task checks local inputs without calling an API or loading models.
 Use --help to list tasks. All paths are relative to the repository root.
 
+## Check the saved Project 1 results
+
+Run `python run_pipeline.py --task audit` after restoring the local files.
+This reads the cleaned comments, detailed predictions, entity rankings,
+selected photos, annotations, WAVs, gold transcripts and speech outputs.
+It checks alignment and recomputes speech error rates without downloading
+models or changing results. A fresh clone alone lacks the private inputs.
+See [the submission checklist](report/review.md) and [report draft](report/project1.md).
+
 ## Repository layout
 
 ~~~text
@@ -168,11 +177,13 @@ weights on first use and update the corresponding outputs. Only explicit collect
 
 ## Reproducibility and Project 3
 
-The historical Colab run used openai/whisper-large-v3, forced Arabic, seed 42
-and a Tesla T4. The team reported 45.15% WER and 17.26% CER. These figures
-have not been reproduced locally. environment.json records the original environment.
-The local requirements list is unpinned. Record actual model and library versions
-when running the final experiment.
+The December 27 local speech run used Whisper large-v3 with Arabic forced
+and seed 42. Corpus WER was 45.39% and CER was 17.47% over five recordings.
+The earlier Colab run reported 45.15% and 17.26% respectively. The evaluate
+task regenerates both evaluation_metrics.csv and whisper_overall.csv.
+environment.json describes the earlier environment. For the direct dependency
+versions installed during the local audit, see report/environment.txt.
+The audit did not test installation on a clean machine.
 
 Freeze sample IDs for both pipelines. Independently double-label at least
 150 comments, label the objects and attributes in the ten comparison images,

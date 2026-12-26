@@ -13,14 +13,15 @@ class DetectedObject:  # the "template" for one object
     color: str
     size: str
     position: str
-    def to_dict(self):
+    def to_dict(self) -> dict:
         return asdict(self)
 
 COLORS = {"black": (0, 0, 0), "white": (255, 255, 255), "gray": (128, 128, 128),
           "red": (200, 30, 30), "green": (30, 150, 50), "blue": (30, 70, 200),
           "yellow": (230, 210, 40), "brown": (130, 80, 40)}
 
-def get_color(crop):  # the most common colour inside the box
+def get_color(crop: Image.Image) -> str:
+    """Find the most common palette color in an object crop."""
     counts = {}
     for pixel in crop.resize((40, 40)).getdata():
         name = min(COLORS, key=lambda n: sum((a - b) ** 2 for a, b in zip(pixel, COLORS[n])))
@@ -30,10 +31,11 @@ def get_color(crop):  # the most common colour inside the box
 class YoloDetector:
     """Choose three distinct labels and describe each bounding box."""
 
-    def __init__(self, model_name="yolo11m"):
+    def __init__(self, model_name: str = "yolo11m") -> None:
         self.model_name = model_name
 
-    def run(self, images=ROOT / "data/images", output=ROOT / "outputs"):
+    def run(self, images: Path = ROOT / "data/images", output: Path = ROOT / "outputs") -> dict:
+        """Export three distinct detections for each eligible photograph."""
         files = sorted(p for p in images.glob("*") if p.suffix.lower() in {".jpg", ".jpeg", ".png"})
         if not files:
             raise FileNotFoundError(f"No input images in {images}")

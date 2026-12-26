@@ -1,11 +1,13 @@
 """Run Project 1 from the repository root. Validation never loads models."""
 import argparse
+import logging
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 
 
-def validate(root=ROOT):
+def validate(root: Path = ROOT) -> list[str]:
+    """Report input issues before loading expensive models."""
     from src.speech import TRACKS, get_duration
 
     data = root / "data"
@@ -37,6 +39,9 @@ def validate(root=ROOT):
 
 
 def run(task, page=None, raw=None, samples=False, model=None):
+    if task == "audit":
+        from src.evaluation.audit import audit
+        audit(ROOT)
     if task == "collect-comments":
         from src.scraping import collect_comments
         path = collect_comments(ROOT / "data/raw")
@@ -101,7 +106,7 @@ if __name__ == "__main__":
     parser.add_argument("--task", default="validate",
                         choices=["collect-comments", "prepare-comments", "text-report",
                                  "collect-reels", "collect-images", "segment", "gemma",
-                                 "validate", "text", "vision", "compare-vision", "restore-images", "speech", "all", "evaluate"])
+                                 "validate", "audit", "text", "vision", "compare-vision", "restore-images", "speech", "all", "evaluate"])
     parser.add_argument("--page", help="Public Instagram URL for collect-images")
     parser.add_argument("--raw", type=Path, help="JSON export for prepare-comments")
     parser.add_argument("--samples", action="store_true", help="Show 15 examples with text-report")
@@ -110,6 +115,10 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.model and args.task != "vision":
         parser.error("--model requires --task vision")
+    (ROOT / "logs").mkdir(exist_ok=True)
+    logging.basicConfig(filename=ROOT / "logs/pipeline.log", level=logging.INFO,
+                        format="%(asctime)s %(levelname)s %(message)s", encoding="utf-8")
+    logging.info("Starting task %s", args.task)
     try:
         run(args.task, args.page, args.raw, args.samples, args.model)
     except (FileNotFoundError, NotImplementedError, ImportError, ValueError, RuntimeError) as error:

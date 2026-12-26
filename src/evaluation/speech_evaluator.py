@@ -104,13 +104,18 @@ def evaluate_speech(root=Path(__file__).resolve().parents[2]):
 
     print(df.round(2))
 
-    print("Overall WER:",
-          round(wer(references, predictions) * 100, 2), "%")
-
-    print("Overall CER:",
-          round(cer(references, predictions) * 100, 2), "%")
-
-
+    summary = {
+        "model": "openai/whisper-large-v3",
+        "tracks": len(df),
+        "WER_pct": round(wer(references, predictions) * 100, 2),
+        "CER_pct": round(cer(references, predictions) * 100, 2),
+        "processing_time_s": None,
+    }
+    if "processing_time_s" in df and df.processing_time_s.notna().all():
+        summary["processing_time_s"] = round(df.processing_time_s.sum(), 2)
+    pd.DataFrame([summary]).to_csv(output_dir / "whisper_overall.csv", index=False)
+    print("Overall WER:", summary["WER_pct"], "%")
+    print("Overall CER:", summary["CER_pct"], "%")
     return df
 
 

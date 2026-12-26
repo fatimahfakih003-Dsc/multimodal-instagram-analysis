@@ -1,0 +1,16 @@
+# Installed direct dependencies on Python 3.13.5 at audit time
+pandas==3.1.2
+matplotlib==3.11.2
+pillow==13.0.0
+jiwer==4.0.0
+pydantic==2.14.4
+apify-client==3.6.1
+python-dotenv==1.2.4
+requests==2.34.2
+torch==2.16.0
+safetensors==0.8.0
+transformers==5.27.1
+accelerate==1.16.0
+ultralytics==8.4.261
+librosa==1.1.0
+soundfile==0.14.0

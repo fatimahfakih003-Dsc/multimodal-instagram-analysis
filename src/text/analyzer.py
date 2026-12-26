@@ -36,16 +36,6 @@ class AnalyzerConfig:
     max_length: int = 128
     seed: int = 42
 
-@dataclass
-class AnalyzerConfig:
-    sentiment_model: str = "AbdelrahmanAkl/arabic-sentiment-compass-arabert"
-    ner_model: str = "CAMeL-Lab/bert-base-arabic-camelbert-mix-ner"
-
-    ner_revision: str = "5e091f42b0ca49fd0342314324915ae410271222"
-
-    batch_size: int = 32
-    max_length: int = 128
-    seed: int = 42
 
 class ArabicTextAnalyzer:
     """Analyze Arabic comments for sentiment and named entities."""
