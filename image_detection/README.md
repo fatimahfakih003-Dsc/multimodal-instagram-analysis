@@ -10,3 +10,7 @@
 
 \- outputs/image\_objects.json: the results
 
+\- collected\_photos/all: every photo saved by collect.py
+
+\- collected\_photos/best: the photos I chose for detection
+
