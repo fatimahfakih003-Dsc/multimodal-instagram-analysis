@@ -30,8 +30,8 @@ shutil.rmtree("outputs/annotated", ignore_errors=True)  # remove old results
 os.makedirs("outputs/annotated", exist_ok=True)
 results = {}
 
-for file in sorted(os.listdir("data/images")):
-    image = Image.open(f"data/images/{file}").convert("RGB")
+for file in sorted(os.listdir("data/best")):
+    image = Image.open(f"data/best/{file}").convert("RGB")
     width, height = image.size
     result = model(image)[0]
 

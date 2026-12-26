@@ -2,94 +2,53 @@
   "img_002.jpg": [
     {
       "label": "person",
-      "confidence": 0.93,
+      "confidence": 0.94,
       "bbox": [
         879,
         185,
         1330,
-        597
+        593
       ],
       "color": "black",
       "size": "medium",
       "position": "right"
     },
     {
-      "label": "cup",
-      "confidence": 0.41,
+      "label": "cell phone",
+      "confidence": 0.76,
       "bbox": [
-        607,
-        530,
-        685,
-        621
-      ],
-      "color": "gray",
-      "size": "small",
-      "position": "center"
-    },
-    {
-      "label": "dining table",
-      "confidence": 0.4,
-      "bbox": [
-        4,
-        416,
-        1599,
-        820
+        1322,
+        550,
+        1452,
+        595
       ],
       "color": "yellow",
-      "size": "large",
-      "position": "center"
-    }
-  ],
-  "img_003.jpg": [
-    {
-      "label": "person",
-      "confidence": 0.89,
-      "bbox": [
-        111,
-        82,
-        1284,
-        897
-      ],
-      "color": "brown",
-      "size": "large",
-      "position": "center"
+      "size": "small",
+      "position": "right"
     },
     {
       "label": "cup",
-      "confidence": 0.55,
+      "confidence": 0.74,
       "bbox": [
-        732,
-        842,
-        908,
-        899
+        612,
+        533,
+        684,
+        617
       ],
       "color": "gray",
       "size": "small",
       "position": "center"
-    },
-    {
-      "label": "cell phone",
-      "confidence": 0.48,
-      "bbox": [
-        97,
-        758,
-        318,
-        897
-      ],
-      "color": "brown",
-      "size": "small",
-      "position": "left"
     }
   ],
   "img_004.jpg": [
     {
       "label": "person",
-      "confidence": 0.89,
+      "confidence": 0.95,
       "bbox": [
-        26,
-        311,
-        853,
-        1429
+        12,
+        307,
+        859,
+        1425
       ],
       "color": "brown",
       "size": "large",
@@ -97,12 +56,12 @@
     },
     {
       "label": "chair",
-      "confidence": 0.81,
+      "confidence": 0.84,
       "bbox": [
-        1793,
-        1237,
-        2223,
-        1386
+        1796,
+        1236,
+        2228,
+        1395
       ],
       "color": "brown",
       "size": "small",
@@ -110,12 +69,12 @@
     },
     {
       "label": "dining table",
-      "confidence": 0.39,
+      "confidence": 0.27,
       "bbox": [
-        770,
-        1132,
-        2478,
-        1440
+        773,
+        1159,
+        2437,
+        1425
       ],
       "color": "brown",
       "size": "medium",
@@ -124,25 +83,12 @@
   ],
   "img_005.jpg": [
     {
-      "label": "tie",
-      "confidence": 0.93,
-      "bbox": [
-        59,
-        264,
-        158,
-        420
-      ],
-      "color": "gray",
-      "size": "medium",
-      "position": "center"
-    },
-    {
       "label": "person",
-      "confidence": 0.92,
+      "confidence": 0.96,
       "bbox": [
-        0,
-        8,
-        320,
+        1,
+        4,
+        318,
         420
       ],
       "color": "gray",
@@ -150,28 +96,136 @@
       "position": "center"
     },
     {
-      "label": "book",
-      "confidence": 0.56,
+      "label": "tie",
+      "confidence": 0.95,
       "bbox": [
-        243,
-        31,
-        287,
-        173
+        56,
+        265,
+        157,
+        420
+      ],
+      "color": "gray",
+      "size": "medium",
+      "position": "left"
+    },
+    {
+      "label": "book",
+      "confidence": 0.52,
+      "bbox": [
+        242,
+        33,
+        285,
+        171
       ],
       "color": "white",
       "size": "small",
       "position": "right"
     }
   ],
-  "img_009.jpg": [
+  "img_006.jpg": [
     {
       "label": "person",
-      "confidence": 0.77,
+      "confidence": 0.47,
       "bbox": [
-        545,
+        167,
+        384,
+        176,
+        403
+      ],
+      "color": "white",
+      "size": "small",
+      "position": "center"
+    },
+    {
+      "label": "bus",
+      "confidence": 0.41,
+      "bbox": [
+        362,
+        425,
+        412,
+        499
+      ],
+      "color": "white",
+      "size": "small",
+      "position": "right"
+    },
+    {
+      "label": "truck",
+      "confidence": 0.37,
+      "bbox": [
+        109,
+        475,
+        143,
+        523
+      ],
+      "color": "black",
+      "size": "small",
+      "position": "left"
+    }
+  ],
+  "img_008.jpg": [
+    {
+      "label": "train",
+      "confidence": 0.85,
+      "bbox": [
+        46,
+        123,
+        734,
+        588
+      ],
+      "color": "gray",
+      "size": "medium",
+      "position": "left"
+    },
+    {
+      "label": "vase",
+      "confidence": 0.82,
+      "bbox": [
+        397,
+        769,
+        576,
+        1004
+      ],
+      "color": "gray",
+      "size": "small",
+      "position": "center"
+    },
+    {
+      "label": "person",
+      "confidence": 0.72,
+      "bbox": [
+        1045,
+        679,
+        1272,
+        1023
+      ],
+      "color": "gray",
+      "size": "medium",
+      "position": "right"
+    }
+  ],
+  "img_009.jpg": [
+    {
+      "label": "train",
+      "confidence": 0.82,
+      "bbox": [
+        0,
+        327,
+        916,
+        576
+      ],
+      "color": "gray",
+      "size": "large",
+      "position": "center"
+    },
+    {
+      "label": "person",
+      "confidence": 0.79,
+      "bbox": [
+        542,
         592,
-        606,
-        639
+        607,
+        640
       ],
       "color": "gray",
       "size": "small",
@@ -179,29 +233,16 @@
     },
     {
       "label": "car",
-      "confidence": 0.56,
+      "confidence": 0.71,
       "bbox": [
-        897,
+        894,
         359,
         959,
-        413
+        414
       ],
       "color": "gray",
       "size": "small",
       "position": "right"
-    },
-    {
-      "label": "bus",
-      "confidence": 0.29,
-      "bbox": [
-        18,
-        344,
-        352,
-        502
-      ],
-      "color": "gray",
-      "size": "medium",
-      "position": "left"
     }
   ],
   "img_014.jpg": [
@@ -209,10 +250,10 @@
       "label": "chair",
       "confidence": 0.88,
       "bbox": [
-        912,
-        763,
-        1140,
-        1091
+        909,
+        758,
+        1142,
+        1090
       ],
       "color": "brown",
       "size": "small",
@@ -220,191 +261,109 @@
     },
     {
       "label": "potted plant",
-      "confidence": 0.6,
+      "confidence": 0.43,
       "bbox": [
-        919,
-        615,
-        1045,
-        760
+        757,
+        627,
+        908,
+        727
+      ],
+      "color": "brown",
+      "size": "small",
+      "position": "right"
+    },
+    {
+      "label": "couch",
+      "confidence": 0.37,
+      "bbox": [
+        192,
+        712,
+        601,
+        876
+      ],
+      "color": "brown",
+      "size": "small",
+      "position": "center"
+    }
+  ],
+  "img_027.jpg": [
+    {
+      "label": "horse",
+      "confidence": 0.81,
+      "bbox": [
+        1104,
+        788,
+        1193,
+        912
       ],
       "color": "gray",
       "size": "small",
       "position": "right"
     },
     {
-      "label": "couch",
-      "confidence": 0.32,
-      "bbox": [
-        196,
-        710,
-        648,
-        914
-      ],
-      "color": "brown",
-      "size": "medium",
-      "position": "center"
-    }
-  ],
-  "img_015.jpg": [
-    {
-      "label": "chair",
-      "confidence": 0.61,
-      "bbox": [
-        0,
-        1048,
-        288,
-        1454
-      ],
-      "color": "brown",
-      "size": "medium",
-      "position": "left"
-    },
-    {
-      "label": "book",
-      "confidence": 0.31,
-      "bbox": [
-        787,
-        1219,
-        915,
-        1263
-      ],
-      "color": "black",
-      "size": "small",
-      "position": "right"
-    },
-    {
-      "label": "vase",
-      "confidence": 0.28,
-      "bbox": [
-        1131,
-        524,
-        1177,
-        617
-      ],
-      "color": "black",
-      "size": "small",
-      "position": "right"
-    }
-  ],
-  "img_020.jpg": [
-    {
       "label": "person",
-      "confidence": 0.7,
+      "confidence": 0.74,
       "bbox": [
-        961,
-        415,
-        1187,
-        1225
+        355,
+        812,
+        386,
+        919
       ],
-      "color": "brown",
-      "size": "medium",
-      "position": "right"
-    },
-    {
-      "label": "horse",
-      "confidence": 0.5,
-      "bbox": [
-        233,
-        462,
-        643,
-        1266
-      ],
-      "color": "brown",
-      "size": "medium",
+      "color": "gray",
+      "size": "small",
       "position": "left"
     },
     {
       "label": "umbrella",
-      "confidence": 0.43,
+      "confidence": 0.73,
       "bbox": [
-        0,
-        1141,
-        240,
-        1599
-      ],
-      "color": "red",
-      "size": "small",
-      "position": "left"
-    }
-  ],
-  "img_022.jpg": [
-    {
-      "label": "person",
-      "confidence": 0.94,
-      "bbox": [
-        6,
-        212,
         276,
-        526
+        817,
+        335,
+        849
       ],
-      "color": "brown",
-      "size": "medium",
-      "position": "left"
-    },
-    {
-      "label": "chair",
-      "confidence": 0.88,
-      "bbox": [
-        0,
-        504,
-        340,
-        788
-      ],
-      "color": "red",
-      "size": "medium",
-      "position": "left"
-    },
-    {
-      "label": "remote",
-      "confidence": 0.5,
-      "bbox": [
-        175,
-        508,
-        271,
-        540
-      ],
-      "color": "black",
+      "color": "gray",
       "size": "small",
       "position": "left"
     }
   ],
-  "img_026.jpg": [
+  "img_032.jpg": [
     {
-      "label": "car",
-      "confidence": 0.66,
+      "label": "potted plant",
+      "confidence": 0.67,
       "bbox": [
-        177,
-        657,
-        418,
-        783
+        1094,
+        740,
+        1193,
+        864
       ],
-      "color": "black",
+      "color": "gray",
       "size": "small",
-      "position": "left"
+      "position": "right"
     },
     {
       "label": "person",
-      "confidence": 0.48,
+      "confidence": 0.62,
       "bbox": [
-        511,
-        549,
-        534,
-        602
+        779,
+        652,
+        807,
+        700
       ],
-      "color": "black",
+      "color": "gray",
       "size": "small",
       "position": "center"
     },
     {
-      "label": "truck",
-      "confidence": 0.32,
+      "label": "boat",
+      "confidence": 0.61,
       "bbox": [
-        898,
-        634,
-        1194,
-        800
+        1005,
+        431,
+        1038,
+        478
       ],
-      "color": "black",
+      "color": "gray",
       "size": "small",
       "position": "right"
     }
@@ -412,12 +371,12 @@
   "img_034.jpg": [
     {
       "label": "person",
-      "confidence": 0.87,
+      "confidence": 0.9,
       "bbox": [
         228,
         652,
         330,
-        937
+        942
       ],
       "color": "brown",
       "size": "small",
@@ -425,11 +384,11 @@
     },
     {
       "label": "dog",
-      "confidence": 0.85,
+      "confidence": 0.83,
       "bbox": [
         894,
-        820,
-        936,
+        818,
+        941,
         932
       ],
       "color": "gray",
@@ -438,67 +397,26 @@
     },
     {
       "label": "umbrella",
-      "confidence": 0.66,
+      "confidence": 0.71,
       "bbox": [
         80,
-        460,
+        459,
         426,
-        725
+        780
       ],
       "color": "gray",
       "size": "medium",
       "position": "left"
     }
   ],
-  "img_040.jpg": [
-    {
-      "label": "person",
-      "confidence": 0.82,
-      "bbox": [
-        36,
-        509,
-        274,
-        1238
-      ],
-      "color": "brown",
-      "size": "medium",
-      "position": "left"
-    },
-    {
-      "label": "backpack",
-      "confidence": 0.58,
-      "bbox": [
-        803,
-        612,
-        964,
-        810
-      ],
-      "color": "brown",
-      "size": "small",
-      "position": "right"
-    },
-    {
-      "label": "handbag",
-      "confidence": 0.45,
-      "bbox": [
-        65,
-        806,
-        252,
-        1040
-      ],
-      "color": "brown",
-      "size": "small",
-      "position": "left"
-    }
-  ],
   "img_042.jpg": [
     {
       "label": "person",
-      "confidence": 0.88,
+      "confidence": 0.9,
       "bbox": [
         570,
         526,
-        658,
+        659,
         819
       ],
       "color": "black",
@@ -507,81 +425,81 @@
     },
     {
       "label": "train",
-      "confidence": 0.79,
+      "confidence": 0.85,
       "bbox": [
-        520,
-        129,
-        1243,
-        773
+        517,
+        139,
+        1044,
+        766
       ],
       "color": "black",
       "size": "large",
-      "position": "right"
+      "position": "center"
     },
     {
       "label": "car",
-      "confidence": 0.72,
+      "confidence": 0.84,
       "bbox": [
-        0,
-        493,
-        43,
-        538
+        24,
+        580,
+        268,
+        725
       ],
       "color": "gray",
       "size": "small",
       "position": "left"
     }
   ],
-  "img_045.jpg": [
+  "img_044.jpg": [
     {
-      "label": "bed",
-      "confidence": 0.47,
+      "label": "person",
+      "confidence": 0.94,
       "bbox": [
-        202,
-        156,
-        674,
-        527
+        413,
+        102,
+        959,
+        930
       ],
       "color": "gray",
       "size": "large",
-      "position": "center"
+      "position": "right"
     },
     {
-      "label": "chair",
-      "confidence": 0.47,
+      "label": "tie",
+      "confidence": 0.61,
       "bbox": [
-        449,
-        304,
-        793,
-        782
+        657,
+        382,
+        775,
+        514
       ],
-      "color": "gray",
-      "size": "medium",
+      "color": "brown",
+      "size": "small",
       "position": "right"
     },
     {
       "label": "potted plant",
-      "confidence": 0.46,
+      "confidence": 0.61,
       "bbox": [
-        2,
-        10,
-        115,
-        264
+        247,
+        7,
+        556,
+        464
       ],
-      "color": "gray",
-      "size": "small",
-      "position": "left"
+      "color": "brown",
+      "size": "medium",
+      "position": "center"
     }
   ],
   "img_054.jpg": [
     {
       "label": "person",
-      "confidence": 0.92,
+      "confidence": 0.89,
       "bbox": [
-        241,
-        543,
-        716,
-        894
+        244,
+        544,
+        717,
+        893
       ],
       "color": "brown",
       "size": "medium",
@@ -589,12 +507,12 @@
     },
     {
       "label": "laptop",
-      "confidence": 0.83,
+      "confidence": 0.87,
       "bbox": [
-        1176,
-        555,
-        1309,
-        662
+        1179,
+        556,
+        1304,
+        663
       ],
       "color": "gray",
       "size": "small",
@@ -602,96 +520,14 @@
     },
     {
       "label": "chair",
-      "confidence": 0.63,
+      "confidence": 0.84,
       "bbox": [
-        711,
-        548,
-        880,
-        825
-      ],
-      "color": "brown",
-      "size": "small",
-      "position": "center"
-    }
-  ],
-  "img_056.jpg": [
-    {
-      "label": "person",
-      "confidence": 0.91,
-      "bbox": [
-        1009,
-        439,
-        1467,
-        897
+        706,
+        549,
+        883,
+        839
       ],
       "color": "gray",
-      "size": "medium",
-      "position": "right"
-    },
-    {
-      "label": "chair",
-      "confidence": 0.85,
-      "bbox": [
-        1022,
-        750,
-        1418,
-        899
-      ],
-      "color": "yellow",
-      "size": "small",
-      "position": "right"
-    },
-    {
-      "label": "suitcase",
-      "confidence": 0.81,
-      "bbox": [
-        856,
-        569,
-        973,
-        814
-      ],
-      "color": "brown",
-      "size": "small",
-      "position": "center"
-    }
-  ],
-  "img_057.jpg": [
-    {
-      "label": "person",
-      "confidence": 0.82,
-      "bbox": [
-        1313,
-        368,
-        1497,
-        893
-      ],
-      "color": "gray",
-      "size": "medium",
-      "position": "right"
-    },
-    {
-      "label": "suitcase",
-      "confidence": 0.28,
-      "bbox": [
-        777,
-        815,
-        900,
-        899
-      ],
-      "color": "black",
-      "size": "small",
-      "position": "center"
-    },
-    {
-      "label": "tie",
-      "confidence": 0.25,
-      "bbox": [
-        514,
-        505,
-        558,
-        639
-      ],
-      "color": "brown",
       "size": "small",
       "position": "center"
     }
@@ -701,51 +537,10 @@
       "label": "person",
       "confidence": 0.89,
       "bbox": [
-        457,
-        276,
+        454,
+        282,
         599,
-        682
-      ],
-      "color": "black",
-      "size": "medium",
-      "position": "center"
-    },
-    {
-      "label": "tie",
-      "confidence": 0.42,
-      "bbox": [
-        191,
-        346,
-        232,
-        497
-      ],
-      "color": "black",
-      "size": "small",
-      "position": "left"
-    },
-    {
-      "label": "book",
-      "confidence": 0.38,
-      "bbox": [
-        44,
-        271,
-        73,
-        353
-      ],
-      "color": "gray",
-      "size": "small",
-      "position": "left"
-    }
-  ],
-  "img_061.jpg": [
-    {
-      "label": "person",
-      "confidence": 0.88,
-      "bbox": [
-        555,
-        1021,
-        855,
-        1582
+        685
       ],
       "color": "black",
       "size": "medium",
@@ -753,70 +548,111 @@
     },
     {
       "label": "handbag",
-      "confidence": 0.41,
+      "confidence": 0.31,
       "bbox": [
-        965,
-        1263,
-        1077,
-        1370
+        398,
+        489,
+        452,
+        627
       ],
-      "color": "gray",
+      "color": "black",
+      "size": "small",
+      "position": "left"
+    },
+    {
+      "label": "tie",
+      "confidence": 0.29,
+      "bbox": [
+        189,
+        353,
+        231,
+        495
+      ],
+      "color": "black",
+      "size": "small",
+      "position": "left"
+    }
+  ],
+  "img_060.jpg": [
+    {
+      "label": "person",
+      "confidence": 0.93,
+      "bbox": [
+        615,
+        940,
+        946,
+        1584
+      ],
+      "color": "brown",
+      "size": "medium",
+      "position": "center"
+    },
+    {
+      "label": "backpack",
+      "confidence": 0.71,
+      "bbox": [
+        800,
+        826,
+        972,
+        1023
+      ],
+      "color": "black",
       "size": "small",
       "position": "right"
     },
     {
-      "label": "clock",
-      "confidence": 0.41,
+      "label": "handbag",
+      "confidence": 0.66,
       "bbox": [
-        450,
-        137,
-        739,
-        438
+        615,
+        778,
+        692,
+        916
       ],
       "color": "gray",
       "size": "small",
       "position": "center"
     }
   ],
-  "img_065.jpg": [
+  "img_074.jpg": [
     {
-      "label": "person",
-      "confidence": 0.84,
+      "label": "car",
+      "confidence": 0.7,
       "bbox": [
-        383,
-        643,
-        560,
-        1012
-      ],
-      "color": "black",
-      "size": "small",
-      "position": "center"
-    },
-    {
-      "label": "backpack",
-      "confidence": 0.38,
-      "bbox": [
-        239,
-        682,
-        332,
-        838
+        263,
+        530,
+        349,
+        601
       ],
       "color": "gray",
       "size": "small",
       "position": "left"
     },
     {
-      "label": "bicycle",
-      "confidence": 0.33,
+      "label": "person",
+      "confidence": 0.51,
       "bbox": [
-        1153,
-        787,
-        1199,
-        886
+        144,
+        592,
+        163,
+        648
       ],
-      "color": "black",
+      "color": "gray",
       "size": "small",
-      "position": "right"
+      "position": "left"
+    },
+    {
+      "label": "bus",
+      "confidence": 0.41,
+      "bbox": [
+        468,
+        410,
+        578,
+        459
+      ],
+      "color": "gray",
+      "size": "small",
+      "position": "center"
     }
   ]
 }
