@@ -1,4 +1,5 @@
 """Run Project 1 from the repository root. Validation never loads models."""
+from decimal import Decimal
 import argparse
 import logging
 from pathlib import Path
@@ -38,19 +39,22 @@ def validate(root: Path = ROOT) -> list[str]:
     return problems
 
 
-def run(task, page=None, raw=None, samples=False, model=None):
+def run(task, page=None, raw=None, samples=False, model=None, max_charge_usd=None):
     if task == "audit":
         from src.evaluation.audit import audit
         audit(ROOT)
     if task == "collect-comments":
         from src.scraping import collect_comments
-        path = collect_comments(ROOT / "data/raw")
+        path = collect_comments(ROOT / "data/raw", max_charge_usd=max_charge_usd)
         print(f'Next run with --task prepare-comments --raw "{path}"')
     if task == "prepare-comments":
         from src.text.preprocessing import prepare_comments
         if not raw:
             raise ValueError("Supply --raw with the path to one Apify JSON export.")
-        prepare_comments(Path(raw), ROOT / "data/comments.csv")
+        prepare_comments(
+          Path(raw),
+          ROOT / "data/comments_from_raw.csv"
+    )
     if task == "text-report":
         from src.text.reporting import summarize
         summarize(ROOT / "outputs/text_results.csv", show_samples=samples)
@@ -112,6 +116,11 @@ if __name__ == "__main__":
     parser.add_argument("--samples", action="store_true", help="Show 15 examples with text-report")
     parser.add_argument("--model", choices=["yolo11n", "yolo11m"],
                         help="Run vision on the full collection in a separate experiment folder")
+    parser.add_argument(
+    "--max-charge-usd",
+    type=Decimal,
+    help="Maximum permitted Apify charge in USD"
+)
     args = parser.parse_args()
     if args.model and args.task != "vision":
         parser.error("--model requires --task vision")
@@ -120,6 +129,6 @@ if __name__ == "__main__":
                         format="%(asctime)s %(levelname)s %(message)s", encoding="utf-8")
     logging.info("Starting task %s", args.task)
     try:
-        run(args.task, args.page, args.raw, args.samples, args.model)
+        run(args.task, args.page, args.raw, args.samples, args.model, args.max_charge_usd)
     except (FileNotFoundError, NotImplementedError, ImportError, ValueError, RuntimeError) as error:
         parser.exit(1, f"{error}\n")

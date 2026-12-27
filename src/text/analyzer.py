@@ -4,6 +4,10 @@ Arabic comment sentiment and named-entity analysis.
 Run from the repository root:
     python -m src.text.analyzer --input data/comments.csv --output outputs/text_results.csv
 """
+
+import numpy as np
+from importlib.metadata import version
+
 import argparse
 import json
 import logging
@@ -12,6 +16,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import pandas as pd
+from pydantic import config
+from ultralytics.utils import torch
 
 if __package__:
     from .preprocessing import read_comments
@@ -49,7 +55,11 @@ class ArabicTextAnalyzer:
 
         self.config = config
         random.seed(config.seed)
+        np.random.seed(config.seed)
         torch.manual_seed(config.seed)
+
+        if torch.cuda.is_available():
+            torch.cuda.manual_seed_all(config.seed)
 
         # Use GPU when available; otherwise use CPU.
         self.device = 0 if torch.cuda.is_available() else -1
@@ -132,13 +142,63 @@ class ArabicTextAnalyzer:
             "comment_id", "text", "sentiment", "sentiment_score", "entities"
         ])
 
+    def model_log(self) -> dict:
+        """Record model settings and installed package versions."""
 
+        return {
+            "sentiment_model": self.config.sentiment_model,
+
+            "sentiment_revision": getattr(
+                self.sentiment_model.model.config,
+                "_commit_hash",
+                None
+            ),
+
+            "ner_model": self.config.ner_model,
+
+           "ner_revision": (
+           getattr(self.ner_model.model.config, "_commit_hash", None)
+           or self.config.ner_revision
+           ),
+
+            "batch_size": self.config.batch_size,
+            "max_length": self.config.max_length,
+            "seed": self.config.seed,
+
+            "device": (
+                "GPU" if self.device == 0 else "CPU"
+            ),
+
+            "packages": {
+                package: version(package)
+                for package in [
+                    "pandas",
+                    "numpy",
+                    "torch",
+                    "transformers",
+                    "safetensors"
+                ]
+            }
+        }
 def run_analysis(input_file: Path, output_file: Path, config: AnalyzerConfig) -> pd.DataFrame:
     """Use the same pipeline for the team runner and Zeinab's module CLI."""
     data = read_comments(input_file)
-    results = ArabicTextAnalyzer(config).analyze(data)
+    analyzer = ArabicTextAnalyzer(config)
+    results = analyzer.analyze(data)
     output_file.parent.mkdir(parents=True, exist_ok=True)
     results.to_csv(output_file, index=False, encoding="utf-8-sig")
+    log_path = output_file.parent / "model_log.json"
+
+    log_path.write_text(
+        json.dumps(
+            analyzer.model_log(),
+            indent=2,
+            ensure_ascii=False
+        ),
+        encoding="utf-8"
+    )
+
+    print("Model configuration saved to:", log_path)
     print(f"Saved {len(results)} analyzed comments to {output_file}")
     summarize(output_file)
     return results

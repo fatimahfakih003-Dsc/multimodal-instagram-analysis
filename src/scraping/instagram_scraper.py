@@ -3,11 +3,26 @@ import json
 import os
 from pathlib import Path
 
+
 import requests
 from dotenv import load_dotenv
 from apify_client import ApifyClient
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 import pandas as pd
+
+
+def get_max_charge_usd() -> Decimal:
+    """Read and validate the optional Apify spending limit."""
+    raw_limit = os.getenv("APIFY_MAX_TOTAL_CHARGE_USD", "0.10")
+    try:
+        limit = Decimal(raw_limit)
+    except (InvalidOperation, TypeError, ValueError) as error:
+        raise ValueError(
+            "APIFY_MAX_TOTAL_CHARGE_USD must be a positive number."
+        ) from error
+    if not limit.is_finite() or limit <= 0:
+        raise ValueError("APIFY_MAX_TOTAL_CHARGE_USD must be positive.")
+    return limit
 
 
 class InstagramScraper:
@@ -21,7 +36,7 @@ class InstagramScraper:
         self.client = ApifyClient(token)
         self.actor_id = "apify/instagram-reel-scraper"
 
-    def scrape_reels(self, urls: list[str]) -> pd.DataFrame:
+    def scrape_reels(self, urls: list[str], max_charge_usd: Decimal | None = None) -> pd.DataFrame:
         """Scrape metadata from Instagram reel URLs."""
 
         run_input = {
@@ -33,7 +48,11 @@ class InstagramScraper:
 
         run = self.client.actor(self.actor_id).call(
             run_input=run_input,
-            max_total_charge_usd=Decimal("0.10")
+             max_total_charge_usd=(
+             max_charge_usd
+             if max_charge_usd is not None
+             else get_max_charge_usd()
+          )
         )
 
         return self.get_dataset(run.default_dataset_id)
@@ -65,12 +84,26 @@ COMMENT_POSTS = [
 ]
 
 
-def collect_comments(raw_dir: Path = ROOT / "data/raw") -> Path:
+def collect_comments(
+    raw_dir: Path = ROOT / "data/raw",
+    max_charge_usd: Decimal | None = None
+) -> Path:
     """Save one Apify run separately so earlier raw exports stay intact."""
     client = InstagramScraper().client
     urls = [f"https://www.instagram.com/reel/{code}/" for code in COMMENT_POSTS]
-    run = client.actor("automly/instagram-comments-scraper").call(
-        run_input={"postUrls": urls, "resultsLimit": 1200}
+    if max_charge_usd is None:
+       max_charge_usd = get_max_charge_usd()
+
+    if not max_charge_usd.is_finite() or max_charge_usd <= 0:
+        raise ValueError("Maximum charge must be a positive number.")
+    run = client.actor(
+        "automly/instagram-comments-scraper"
+    ).call(
+        run_input={
+            "postUrls": urls,
+            "resultsLimit": 1200
+        },
+        max_total_charge_usd=max_charge_usd
     )
     if not run or not run.default_dataset_id:
         raise RuntimeError("The comment actor returned no dataset.")
@@ -82,6 +115,23 @@ def collect_comments(raw_dir: Path = ROOT / "data/raw") -> Path:
     with path.open("x", encoding="utf-8") as file:
         json.dump(items, file, ensure_ascii=False, indent=2)
     print(f"Saved {len(items)} raw records to {path}")
+    receipt = {
+        "actor": "automly/instagram-comments-scraper",
+        "run_id": run.id,
+        "dataset_id": run.default_dataset_id,
+        "records": len(items),
+        "max_charge_usd": str(max_charge_usd),
+        "urls": urls
+    }
+
+    receipt_path = path.with_suffix(".receipt.json")
+
+    receipt_path.write_text(
+        json.dumps(receipt, indent=2),
+        encoding="utf-8"
+    )
+
+    print("Scraping receipt saved to:", receipt_path)
     return path
 
 

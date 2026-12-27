@@ -67,7 +67,8 @@ src/speech/ and speech evaluation. Shared Instagram collection is in src/scrapin
 Start with the inputs you have. If data/comments.csv is already cleaned, skip
 straight to text. To reuse a previous raw export, put it under data/raw/ and
 substitute its filename in the first command. Each preparation processes one
-export and replaces data/comments.csv. Preserve any frozen dataset separately.
+export and saves the cleaned comments to data/comments_from_raw.csv,
+preserving the original 550-comment baseline. Preserve any frozen dataset separately.
 
 ~~~powershell
 .\.venv\Scripts\python.exe run_pipeline.py --task prepare-comments --raw data/raw/scrape_test_4.json
@@ -98,6 +99,21 @@ The text task saves three files under outputs/.
 - text_results.csv contains comment_id, text, sentiment, sentiment_score and entities (a JSON list). The score is model confidence.
 - figures/sentiment_distribution.png shows positive, negative and neutral counts.
 - top_10_entities.json lists the ten most frequent PER, LOC and ORG mentions per type.
+
+### Reproducibility and acquisition improvements
+
+- Automatic model configuration logging in outputs/model_log.json.
+- Recording of model revisions and installed package versions.
+- Random seed configuration for Python, NumPy, PyTorch and CUDA.
+- Extended entity reporting for PER, LOC, ORG and MISC.
+- Configurable Apify spending limits.
+- Automatic scraping receipts.
+- Protection of the original cleaned dataset.
+
+### Apify spending configuration
+
+Set APIFY_MAX_TOTAL_CHARGE_USD in the local .env file.
+The default limit is 0.10 USD per comment or reel collection run.
 
 ## Reem's vision experiment
 

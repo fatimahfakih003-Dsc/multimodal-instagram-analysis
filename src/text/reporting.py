@@ -28,16 +28,22 @@ def summarize(path: Path, *, show_samples: bool = False) -> None:
     counts = results.sentiment.value_counts().reindex(labels, fill_value=0)
     print("Sentiment counts", counts.to_dict())
 
-    counters = {"PER": Counter(), "LOC": Counter(), "ORG": Counter()}
+    counters = {"PER": Counter(), "LOC": Counter(), "ORG": Counter(), "MISC": Counter()}
     for raw in results.entities:
-        entities = json.loads(raw)
+        try:
+            entities = json.loads(raw)
+        except json.JSONDecodeError as exc:
+            raise ValueError("Expected a JSON list of entity objects.") from exc
         if not isinstance(entities, list) or not all(isinstance(e, dict) for e in entities):
             raise ValueError("Expected a JSON list of entity objects.")
         for entity in entities:
-            label = entity.get("entity")
-            word = entity.get("word", "").strip()
-            if label in counters and word:
-                counters[label][word] += 1
+            label = str(entity.get("entity", "")).strip().upper()
+            if label in {"PERSON", "PERS"}:
+                label = "PER"
+
+            word = str(entity.get("word", "")).strip()
+            if label and word:
+                counters.setdefault(label, Counter())[word] += 1
 
     top = {label: counter.most_common(10) for label, counter in counters.items()}
     ranking = path.parent / "top_10_entities.json"
