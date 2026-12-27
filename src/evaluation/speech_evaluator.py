@@ -175,8 +175,13 @@ def evaluate_predictions(prediction_path, gold_path):
         references.append(ref)
         predictions.append(pred)
 
+        edits = process_words(ref, pred)
         results.append({
             "sample_id": row["sample_id"],
+            "reference_words": len(ref.split()),
+            "substitutions": edits.substitutions,
+            "deletions": edits.deletions,
+            "insertions": edits.insertions,
             **evaluator.evaluate(ref, pred),
             "processing_time_s": row["processing_time_s"],
             "status": row["status"]

@@ -217,8 +217,37 @@ and transcribe at least the first minute of each track before viewing prediction
 Compare identical time intervals. The experimental Gemma runner needs CUDA
 and model access. It reads prompts/audio_prompt_v2.txt and resumes from
 outputs/gemma/segment_predictions.jsonl. Use a fresh output file if the dataset,
-model or prompt changes. Track aggregation, LLM text and vision, and the full
-comparison remain Project 3 work.
+model or prompt changes.
+
+After GPU inference, copy the checkpoint to the same path locally. Run
+`python run_pipeline.py --task compare-speech` with the matching manifest,
+original WAVs, gold references and Project 1 Whisper outputs. No GPU is needed
+for this step. Missing or failed segments stop scoring. Resume with
+`--task gemma` on the GPU and repeat the comparison. The latest successful
+record per segment is used, including empty transcriptions for silence.
+
+Find the five reconstructed files in `outputs/gemma/transcripts/` and the
+normalized WER and CER in `outputs/gemma/per_track.csv` and
+`outputs/gemma/comparison.csv`. This ignored folder also contains the evaluator
+inputs, including a copy of the references. Gemma time sums successful
+segment timings only. Failed attempts and model loading are excluded.
+Failure rate describes final recordings only. Compare hardware separately.
+The command also refreshes [the speech chart](outputs/figures/speech_comparison.png).
+See the [speech report](report/speech_comparison.md) for five examples.
+
+### Reproduce the GPU run
+
+For a new run, build a private archive from the repository root using PowerShell.
+
+```powershell
+git archive --format=zip --output=GemmaAudio.zip HEAD run_pipeline.py src/__init__.py src/llm src/speech prompts/audio_prompt_v2.txt data/audio
+```
+
+Open [the clean Colab notebook](notebooks/PLDS_Gemma_Experiment.ipynb) with
+a GPU runtime. Select a new Drive folder in the setup cell if a previous
+experiment already exists. Upload the ZIP when prompted. The pilot and
+batch share one model and checkpoint. Download both result files before
+disconnecting. Keep the original Colab notebook for historical evidence.
 
 AI assistance was used during text pipeline development, repository integration and offline testing. Record
 assistance and individual contributions in the final report.
