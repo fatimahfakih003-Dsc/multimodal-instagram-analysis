@@ -20,8 +20,8 @@ The Instagram sample includes Lebanese speech, comments on food and other topics
 | Member | Responsibilities |
 |--------|------------------|
 | Zeinab - Member A | Comment collection, sentiment analysis and NER |
-| Rim - Member B | Image processing, YOLO and object detection |
-| Fatima — Member C | Apify scraping, audio preprocessing, Whisper and speech evaluation |
+| Reem - Member B | Image processing, YOLO and object detection |
+| Fatima - Member C | Reel collection, audio preparation, Whisper transcription, speech evaluation, Gemma comparison and pipeline integration |
 
 ## Run from PowerShell
 
@@ -115,7 +115,7 @@ The text task saves three files under outputs/.
 Set APIFY_MAX_TOTAL_CHARGE_USD in the local .env file.
 The default limit is 0.10 USD per comment or reel collection run.
 
-## Rim's vision experiment
+## Reem's vision experiment
 
 [Vision implementation and design decisions](src/vision/README.md)
 
@@ -127,7 +127,7 @@ python run_pipeline.py --task compare-vision
 python run_pipeline.py --task vision
 ~~~
 
-The restore task reads Rim's commit 6418670 from local Git history. It verifies
+The restore task reads Reem's commit 6418670 from local Git history. It verifies
 74 originals under data/raw/images and 16 selected images under data/images.
 It refuses to overwrite different files. Back up older datasets outside those
 folders first. The optional collect-images task is for a fresh collection only.
@@ -144,6 +144,30 @@ reference set is needed for precision. Avoid selecting Project 3 evaluation
 images based on one model's predictions.
 
 Default vision uses YOLO11m on the selected images.
+
+## Fatima's speech recognition pipeline (Task 1.3)
+
+Fatima developed the speech pipeline and coordinated the integration of the
+three tasks in `run_pipeline.py`. She also compared Whisper with Gemma on the
+same five recordings.
+
+- **Collection and preparation.** `collect_reels()` in `src/scraping/instagram_scraper.py`
+  handles Reel collection. `AudioProcessor` in `src/speech/whisper_recognizer.py`
+  prepares 16 kHz mono WAV files.
+- **Transcription.** `WhisperSpeechRecognizer` uses `openai/whisper-large-v3`
+  with Arabic transcription enabled. Predictions are in `outputs/transcripts/`.
+- **Evaluation.** `src/evaluation/speech_evaluator.py` normalizes the predictions
+  and references and computes word error rate (WER) and character error rate
+  (CER). Whisper scored **45.39% WER** and **17.47% CER**.
+
+To verify the saved scores without loading Whisper, run
+`python run_pipeline.py --task audit`. To regenerate the evaluation tables
+from saved transcripts, run `python run_pipeline.py --task evaluate`.
+
+The [additional Gemma experiment](report/speech_comparison.md) used 20 audio
+segments and reconstructed five transcripts. Gemma scored **42.51% WER**
+and **14.83% CER**. See [the comparison code](src/evaluation/compare_speech.py)
+and [the Colab notebook](notebooks/PLDS_Gemma_Experiment.ipynb).
 
 ## Included dataset
 
@@ -169,8 +193,8 @@ photos and predicted transcripts are unsuitable as raw inputs or gold labels.
   Beirut Heritage example fits the team's agreed topic before collecting.
 - data/audio/R001.wav through R005.wav are 16 kHz mono 16-bit PCM, 30 to 300 seconds.
   Alternatively supply matching MP4 files in data/videos/ with FFmpeg on PATH.
-- data/gold/transcripts/R001.txt through R005.txt hold independent UTF-8 references.
-  Use full references for full-track scoring. Confirm label history with the team.
+- data/gold/transcripts/R001.txt through R005.txt hold manual UTF-8 references.
+  Whether the writers saw model predictions before labeling remains unverified.
 - For optional paid acquisition only, copy .env.example to .env and set APIFY_TOKEN.
   Use public content, anonymize usernames and keep secrets and raw files local.
   Review saved outputs before committing.
@@ -217,8 +241,37 @@ and transcribe at least the first minute of each track before viewing prediction
 Compare identical time intervals. The experimental Gemma runner needs CUDA
 and model access. It reads prompts/audio_prompt_v2.txt and resumes from
 outputs/gemma/segment_predictions.jsonl. Use a fresh output file if the dataset,
-model or prompt changes. Track aggregation, LLM text and vision, and the full
-comparison remain Project 3 work.
+model or prompt changes.
+
+After GPU inference, copy the checkpoint to the same path locally. Run
+`python run_pipeline.py --task compare-speech` with the matching manifest,
+original WAVs, gold references and Project 1 Whisper outputs. No GPU is needed
+for this step. Missing or failed segments stop scoring. Resume with
+`--task gemma` on the GPU and repeat the comparison. The latest successful
+record per segment is used, including empty transcriptions for silence.
+
+Find the five reconstructed files in `outputs/gemma/transcripts/` and the
+normalized WER and CER in `outputs/gemma/per_track.csv` and
+`outputs/gemma/comparison.csv`. This ignored folder also contains the evaluator
+inputs, including a copy of the references. Gemma time sums successful
+segment timings only. Failed attempts and model loading are excluded.
+Failure rate describes final recordings only. Compare hardware separately.
+The command also refreshes [the speech chart](outputs/figures/speech_comparison.png).
+See the [speech report](report/speech_comparison.md) for five examples.
+
+### Reproduce the GPU run
+
+For a new run, build a private archive from the repository root using PowerShell.
+
+```powershell
+git archive --format=zip --output=GemmaAudio.zip HEAD run_pipeline.py src/__init__.py src/llm src/speech prompts/audio_prompt_v2.txt data/audio
+```
+
+Open [the clean Colab notebook](notebooks/PLDS_Gemma_Experiment.ipynb) with
+a GPU runtime. Select a new Drive folder in the setup cell if a previous
+experiment already exists. Upload the ZIP when prompted. The pilot and
+batch share one model and checkpoint. Download both result files before
+disconnecting. Keep the original Colab notebook for historical evidence.
 
 AI assistance was used during text pipeline development, repository integration and offline testing. Record
 assistance and individual contributions in the final report.
