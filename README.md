@@ -127,7 +127,7 @@ python run_pipeline.py --task compare-vision
 python run_pipeline.py --task vision
 ~~~
 
-The restore task reads Reem's commit 6418670 from local Git history. It verifies
+The restore task reads Rim's commit 6418670 from local Git history. It verifies
 74 originals under data/raw/images and 16 selected images under data/images.
 It refuses to overwrite different files. Back up older datasets outside those
 folders first. The optional collect-images task is for a fresh collection only.
