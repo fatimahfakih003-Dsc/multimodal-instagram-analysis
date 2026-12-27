@@ -115,7 +115,7 @@ The text task saves three files under outputs/.
 Set APIFY_MAX_TOTAL_CHARGE_USD in the local .env file.
 The default limit is 0.10 USD per comment or reel collection run.
 
-## Reem's vision experiment
+## Rim's vision experiment
 
 [Vision implementation and design decisions](src/vision/README.md)
 
