@@ -43,3 +43,8 @@ Thumbs.db
 /outputs/experiments/
 /outputs/text_results.csv
 /outputs/top_10_entities.json
+
+
+# Experimental text results
+/outputs/from_raw/
+/data/comments_from_raw.csv

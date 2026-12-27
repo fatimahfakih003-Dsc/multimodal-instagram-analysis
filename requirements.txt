@@ -13,3 +13,4 @@ accelerate
 ultralytics
 librosa
 soundfile
+numpy>=1.24
