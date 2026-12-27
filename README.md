@@ -20,7 +20,7 @@ The Instagram sample includes Lebanese speech, comments on food and other topics
 | Member | Responsibilities |
 |--------|------------------|
 | Zeinab - Member A | Comment collection, sentiment analysis and NER |
-| Reem - Member B | Image processing, YOLO and object detection |
+| Rim - Member B | Image processing, YOLO and object detection |
 | Fatima — Member C | Apify scraping, audio preprocessing, Whisper and speech evaluation |
 
 ## Run from PowerShell
