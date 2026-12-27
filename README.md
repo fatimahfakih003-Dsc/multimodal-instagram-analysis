@@ -93,7 +93,10 @@ and otherwise CPU. To override its defaults, run the module directly.
 ~~~powershell
 .\.venv\Scripts\python.exe -m src.text.analyzer --input data/comments.csv --output outputs/text_results.csv --batch-size 32 --max-length 128 --seed 42
 ~~~
-
+The final integrated dataset contains 550 cleaned comments.
+The sentiment model classified 432 as positive (78.55%),
+73 as neutral (13.27%) and 45 as negative (8.18%).
+These percentages represent model predictions, not measured accuracy.
 The text task saves three files under outputs/.
 
 - text_results.csv contains comment_id, text, sentiment, sentiment_score and entities (a JSON list). The score is model confidence.
