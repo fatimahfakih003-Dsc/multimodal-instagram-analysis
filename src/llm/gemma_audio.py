@@ -1,5 +1,6 @@
 """Project 3 experiments. No model is loaded on import."""
 import json
+import re
 import time
 import wave
 from pathlib import Path
@@ -9,6 +10,22 @@ import pandas as pd
 from pydantic import BaseModel, ConfigDict, ValidationError
 
 from src.speech import TRACKS
+
+MAX_RETRIES = 3
+
+
+def parse_response(raw: str, *, audio: bool) -> tuple[dict, str]:
+    """Keep format compliance separate from recoverable Arabic speech."""
+    try:
+        return json.loads(raw), "json"
+    except json.JSONDecodeError:
+        text = raw.strip()
+        if text.startswith("```json") and text.endswith("```"):
+            return json.loads(text[7:-3]), "fenced_json"
+        if (audio and re.match(r"[ء-ي]", text)
+                and not any(ch in text for ch in '{}[]`":\n')):
+            return {"transcription": text}, "plain_arabic"
+        raise
 
 
 class GemmaClient:
@@ -65,21 +82,14 @@ class GemmaClient:
         torch.cuda.synchronize()
         elapsed = time.perf_counter() - start
 
-        try:
-            prediction = json.loads(raw)
-            raw_json_valid = True
-
-        except json.JSONDecodeError:
-            cleaned = raw.strip()
-            cleaned = cleaned.removeprefix("```json")
-            cleaned = cleaned.removesuffix("```").strip()
-
-            prediction = json.loads(cleaned)
-            raw_json_valid = False
+        prediction, response_format = parse_response(
+            raw, audio=any(item["type"] == "audio" for item in content)
+        )
 
         return {
             "prediction": prediction,
-            "raw_json_valid": raw_json_valid,
+            "raw_json_valid": response_format == "json",
+            "response_format": response_format,
             "processing_time_s": elapsed,
             "input_tokens": input_length,
             "output_tokens": len(generated)
@@ -243,7 +253,9 @@ def make_segments(root=ROOT):
     return df_segments
 
 
-def run_segments(root=ROOT):
+def run_segments(root: Path = ROOT, *, client: GemmaClient | None = None,
+                 pilot: bool = False) -> None:
+    """Run the first segment or resume the batch with the same loaded client."""
 
     import torch
 
@@ -260,9 +272,36 @@ def run_segments(root=ROOT):
     if output_file.exists():
         with open(output_file, encoding="utf-8") as file:
             for line in file:
-                completed.add(json.loads(line)["segment_id"])
+                if not line.strip():
+                    continue
+                record = json.loads(line)
 
-    client = GemmaClient()
+                if record.get("status") == "success":
+                    completed.add(record["segment_id"])
+    if pilot:
+        manifest = manifest.head(1)
+    if set(manifest.segment_id) <= completed:
+        print("Requested segments already saved.")
+        return
+    if client is None:
+        client = GemmaClient()
+
+    model_info = {
+        "model_id": client.model_id,
+        "device": str(client.model.device),
+        "dtype": str(client.model.dtype),
+        "max_new_tokens": 512,
+        "do_sample": False,
+        "segment_duration_s": 30,
+        "max_attempts": MAX_RETRIES
+    }
+
+    with open(
+        output_dir / "model_info.json",
+        "w",
+        encoding="utf-8"
+    ) as file:
+        json.dump(model_info, file, indent=4)
 
     recognizer = GemmaSpeechRecognizer(
         client,
@@ -284,29 +323,43 @@ def run_segments(root=ROOT):
             "model": client.model_id
         }
 
-        try:
-            result = recognizer.transcribe_audio(
-                segments_dir / f"{row.segment_id}.wav"
-            )
+        for attempt in range(1, MAX_RETRIES + 1):
 
-            record.update(result)
-            record["status"] = "success"
+            try:
+                result = recognizer.transcribe_audio(
+                    segments_dir / f"{row.segment_id}.wav"
+                )
 
-        except torch.cuda.OutOfMemoryError:
-            raise
+                record.update(result)
+                record["status"] = "success"
+                record["attempts"] = attempt
+                break
 
-        except Exception as error:
+            except torch.cuda.OutOfMemoryError:
+                raise
 
-            record.update({
-                "status": (
-                    "invalid_output"
-                    if isinstance(error, (ValidationError, json.JSONDecodeError))
-                    else "error"
-                ),
-                "prediction": None,
-                "error": type(error).__name__,
-                "processing_time_s": time.perf_counter() - start
-            })
+            except Exception as error:
+                if attempt == MAX_RETRIES:
+                    record.update({
+                        "status": (
+                            "invalid_output"
+                            if isinstance(
+                                error,
+                                (ValidationError, json.JSONDecodeError)
+                            )
+                            else "error"
+                        ),
+                        "prediction": None,
+                        "error": type(error).__name__,
+                        "attempts": attempt,
+                        "processing_time_s": time.perf_counter() - start
+                    })
+                else:
+                    print(
+                        f"Attempt {attempt} failed: "
+                        f"{type(error).__name__}. Retrying..."
+                    )
+                    time.sleep(2 ** (attempt - 1))
 
         with open(output_file, "a", encoding="utf-8") as file:
             file.write(json.dumps(record, ensure_ascii=False) + "\n")

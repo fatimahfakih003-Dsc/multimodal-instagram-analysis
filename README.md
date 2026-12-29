@@ -23,6 +23,22 @@ The Instagram sample includes Lebanese speech, comments on food and other topics
 | Reem - Member B | Image processing, YOLO and object detection |
 | Fatima - Member C | Reel collection, audio preparation, Whisper transcription, speech evaluation, Gemma comparison and pipeline integration |
 
+## Pipeline Lab | Interactive demo
+
+Run locally with Python 3.12 or 3.13. See the [demo guide](demo/README.md)
+for setup, the code viewer, optional Colab transcription and activity tracking.
+
+~~~powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r demo/requirements.txt
+.\.venv\Scripts\python.exe demo/app.py
+~~~
+
+The saved-results walkthrough works without API keys. Live collection is optional
+and may incur charges. Fresh inference needs locally cached models.
+
+[Final team report](report/PLDS_multimodal-instagram-analysis_Report.pdf)
+
 ## Run from PowerShell
 
 Open a terminal in the repository root. Skip the first command if the virtual
@@ -101,7 +117,7 @@ The text task saves three files under outputs/.
 
 - text_results.csv contains comment_id, text, sentiment, sentiment_score and entities (a JSON list). The score is model confidence.
 - figures/sentiment_distribution.png shows positive, negative and neutral counts.
-- top_10_entities.json lists the ten most frequent PER, LOC and ORG mentions per type.
+- top_10_entities.json lists the ten most frequent PER, LOC, ORG and MISC mentions per type.
 
 ### Reproducibility and acquisition improvements
 
@@ -215,6 +231,10 @@ weights on first use and update the corresponding outputs. Only explicit collect
 
 | Task | Behavior |
 |---|---|
+| audit | Check saved Project 1 results offline |
+| restore-images | Verify or restore the published image set from Git history |
+| compare-vision | Run both YOLO models on all 74 originals |
+| compare-speech | Reconstruct and score the locally available Gemma checkpoint against Whisper |
 | collect-comments | Downloads a new raw comments JSON via Apify |
 | prepare-comments | Cleans one local JSON file specified with --raw |
 | text-report | Rebuilds the chart and rankings from saved results. Add --samples for a reproducible spot check. |

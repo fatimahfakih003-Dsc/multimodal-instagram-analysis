@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>PLDS · Pipeline lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#172f3c;font:15px/1.5 "Segoe UI",Arial,sans-serif}header,main{max-width:1500px;margin:auto;padding:0 4vw}header,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{height:76px;justify-content:space-between;border-bottom:1px solid #d9e1e3}.brand{font-size:19px;font-weight:700;letter-spacing:-.5px}.mark{background:#124951;color:white;padding:7px 10px;border-radius:10px;margin-right:10px}.tag,small{font-size:12px;font-weight:600;letter-spacing:.055em}.tag{color:#06725c;background:#daf3ea;padding:6px 12px;border-radius:20px}nav{margin:22px 0;gap:5px}button,select,input{border:1px solid #ccd7da;border-radius:8px;background:#fff;padding:10px 14px;color:inherit;font:inherit;max-width:100%}button{cursor:pointer;font-weight:600}button:hover{border-color:#19816f}button:disabled{opacity:.56;cursor:wait}nav button{background:none;border-color:transparent}nav button.on{background:#173e49;color:white}nav b{margin-right:9px;font:13px monospace;color:#13977e}nav .on b{color:#81e3c9}h1{font-size:clamp(25px,2.3vw,36px);letter-spacing:-1px;line-height:1.14;margin:10px 0}p{margin:9px 0 18px;color:#536976}.grid{display:grid;grid-template-columns: minmax(0, .9fr) minmax(0,1.15fr);gap:20px;padding-bottom:24px}section{border:1px solid #dbe2e6;background:white;border-radius:16px;padding:24px;min-width:0}small{color:#08796a;text-transform:uppercase}.primary{background:#087565;color:white;border-color:#087565}.actions{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}#live{border-top:1px solid #dfe6e9;padding-top:12px;margin-top:19px}#live summary{font-weight:600;cursor:pointer}#live p{font-size:13px;margin:8px 0}#status{color:#42626c;margin:18px 0 4px;font-size:14px}#status.running{color:#007967;font-weight:600}#result{overflow:auto}h3{font-size:16px;margin:16px 0 8px}table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:12px}td,th{text-align:left;padding:7px 6px;border-bottom:1px solid #e5ebed;overflow-wrap:anywhere}th{background:#eff4f6;font-size:12px;color:#3f5b66}img{width:100%;max-height:350px;object-fit:contain;border-radius:8px;cursor:zoom-in}.editor{background:#122632;border:none;color:#ebf1f6;padding:19px 0;align-self:start;overflow:hidden}.editor .row,.editor footer{padding:0 20px}.editor small{color:#86dcca}.editor select{background:#213b48;border-color:#3f5966;max-width:100%;font-size:14px}.editor footer{color:#aabfc7;font-size:13px}.file{margin:13px 20px;font:14px/1.6 Consolas,monospace;color:#c4d7de;overflow-wrap:anywhere}pre{font:14px/1.65 Consolas,monospace;overflow:auto;margin:12px 0;padding:11px 0;background:#0d1e29;height:clamp(290px,48vh,670px);scrollbar-color:#45606a #122632}.line{display:block;width:max-content;min-width:100%;padding-right:12px;border-left:3px solid transparent}.line i{font-style:normal;display:inline-block;width:42px;text-align:right;margin-right:16px;color:#7694a3;user-select:none}.hit{background:#14393f;border-left-color:#49c4aa}.hit i{color:#9ae5ce}.latest{background:#255460}.k,.kn,.kd,.kc,.ow{color:#c5afff}.nf,.nc,.nb{color:#7bd4fa}.s,.s1,.s2,.sd,.sa,.si{color:#facb88}.mi,.mf{color:#eca9c0}.c1{color:#92b4b5}.error{color:#a53526!important}#result p{overflow-wrap:anywhere}#next{margin-top:16px}input{width:100%}[hidden]{display:none!important}@media(max-width:940px){.grid{grid-template-columns:1fr}section{padding:17px}header{height:auto;padding-block:18px}nav button{padding:7px}pre{height:420px}}
+</style><link rel="stylesheet" href="/lab.css">
+<header><div class="brand"><span class="mark">PLDS</span>Pipeline lab</div><span class="tag">● &nbsp; Local demo</span><button id="usage">Activity</button><button id="pane">Hide code</button></header>
+<main><nav id="nav"></nav><div id="tasks"></div><details id="history" hidden><summary>Activity on this computer</summary><div id="log"></div></details><div class="grid"><section>
+<small id="owner"></small><h1 id="title">Opening the project…</h1><p id="intro"></p>
+<div id="pick"></div><div class="actions"><button disabled id="go" class="primary"></button><button id="source" hidden>Collection code</button></div>
+<details id="live" hidden><summary>Try fresh inference</summary><p id="hint"></p><input dir="auto" id="comment" maxlength="200" value="الأكل كتير طيب والخدمة ممتازة"><div id="pair"></div><div class="actions"><button id="infer"></button></div></details>
+<div id="extra"></div><div id="status" role="status"></div><div id="feedback"></div><div id="result"></div><button hidden id="next"></button>
+</section><section class="editor"><div class="row"><small id="mode">Source preview</small><select id="func" aria-label="Python function"></select></div>
+<div class="file" id="file"></div><pre id="code"></pre><footer id="caption">Select a function to explore its source.</footer></section></div></main>
+<script>
+const $=s=>document.getElementById(s), plan=[
+['check','Inputs','Team','Check the project','Verify inputs, match comments to predictions, check bounding boxes and recalculate Whisper scores. No model downloads.','Validate & audit'],
+['text','Text','Zeinab','Analyze Arabic comments','Review the cleaning of 800 scraped rows or analyze your own comment. The submitted report uses 550 saved predictions.','View verified results','classify','Analyze one comment','Runs the cached Arabic sentiment and NER models. Enter a short example without personal details.'],
+['vision','Vision','Reem','Inspect an image','Choose a photo. Recalculate colors inside the saved boxes and inspect the original annotated output.','Check saved boxes','detect','Run YOLO11m','Detect objects on this photo using local weights. View the new boxes, colors, sizes and positions.'],
+['speech','Speech','Fatima','Score Whisper','Recompute word and character error rates from all five saved predictions and manual references. Lower is better.','Calculate WER & CER','listen','Transcribe 8 seconds','Choose a recording for fresh Whisper inference. CPU loading can take several minutes and needs substantial memory.'],
+['compare','Comparison','Fatima · Extension','Whisper vs. Gemma','View saved scores or recompute with a local manifest and Gemma checkpoint. Timings come from different environments.','Compare predictions'],
+['route','Instagram','Acquisition','Explore a public link','Check the URL locally to see available services. Only a confirmed collection sends the public URL to Apify.','Check link']];
+let config,index=0,cache={},current,code=[],hits=[],busy=false,view=0;
+const escapeText=v=>{let e=document.createElement('span');e.textContent=String(v);return e.innerHTML};
+const get=async path=>(await fetch(path)).json();
+function showCode(list,marks=[],selected=0){
+ code=list||[];hits=marks;view=selected;
+ $('func').replaceChildren(...code.map((c,i)=>new Option(c.name,i)));$('func').value=view;draw();
+}
+function draw(){
+ const f=code[view];if(!f){$('code').textContent='  Loading Python modules…';$('file').textContent='';return}
+ const lines=hits.filter(h=>h[0]==view).map(h=>h[1]);
+ $('file').textContent=f.file+'   ·   L'+f.start+'–'+(f.start+f.lines.length-1);
+ $('code').innerHTML=f.lines.map((s,i)=>'<span class="line '+(lines.includes(f.start+i)?'hit':'')+' '+(lines.at(-1)==f.start+i?'latest':'')+'"><i>'+(f.start+i)+'</i>'+s+'</span>').join('');
+ $('caption').textContent=lines.length?lines.length+' distinct lines reached in this function. Teal marks executed lines.':'Source preview · No execution recorded for this function.';
+}
+$('func').onchange=()=>{view=+$('func').value;draw()};
+function choose(i){
+ if(busy)return;if($('player'))$('player').pause();index=i;$('feedback').innerHTML='';const [key,label,owner,title,intro,btn,live,alt,hint]=plan[i];
+ [...$('nav').children].forEach((el,j)=>el.classList.toggle('on',i===j));
+ $('owner').textContent=owner+'   /   Step 0'+(i+1);$('title').textContent=title;$('intro').textContent=intro;
+ $('pick').innerHTML='';$('go').textContent=btn;$('live').hidden=!live;$('live').open=false;$('comment').hidden=key!=='text';$('infer').textContent=alt||'';$('hint').textContent=hint||'';
+ $('source').hidden=key!=='vision';
+ if(['vision','speech'].includes(key)){
+ let sel=document.createElement('select');sel.id='option';sel.ariaLabel='Sample';for(let v of (key==='vision'?config.images:config.tracks))sel.add(new Option(v,v));
+ if(cache[i]?.option&&[...sel.options].some(x=>x.value===cache[i].option))sel.value=cache[i].option;
+ $('pick').append(sel);sel.onchange=()=>{delete cache[i];preview(key);if(key==='speech'){$('studio').innerHTML='';delete editors[3];review=null}};
+ }
+ preview(key); setup(key);restoreStudio();
+ if(cache[i])finish(cache[i]);
+}
+function preview(key){
+ $('result').innerHTML='';$('next').hidden=true;$('status').className='';$('status').textContent='Ready · Outputs stay in the rehearsal folder.';
+ $('mode').textContent='Source preview';showCode(config.code[key]);
+}
+$('source').onclick=()=>{preview('collect');$('status').textContent='Source only · collect_images() would contact Apify. No request was sent.'};
+function table(rows){
+ let keys=Object.keys(rows[0]);return '<table><thead><tr>'+keys.map(k=>'<th>'+escapeText(k.replaceAll('_',' '))+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+keys.map(k=>'<td dir="auto">'+escapeText(r[k])+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+}
+function toggle(value){
+ busy=value;
+ document.querySelectorAll('nav, .grid section:first-child').forEach(el=>el.inert=value);
+}
+function finish(r){
+ toggle(false);if(r.id)feedback(r.id);$('status').className=r.error?'error':'';$('mode').textContent=r.error?'Stopped':'Execution review';
+ showCode(r.code||config.code[r.task],r.hits||[]);
+ $('status').textContent=r.error||('Completed · '+r.task+' · '+r.elapsed+' s including startup');
+ if(r.error)return;
+ const v=r.result;if(renderExtra(v,r))return;$('result').innerHTML='<h3>'+escapeText(v.title)+'</h3>'+(v.rows?.length?table(v.rows):'')+(v.note?'<p>'+escapeText(v.note)+'</p>':'')+(v.detail?table(v.detail):'')+(v.image?'<img alt="Experiment output" src="/'+v.image+'?'+Date.now()+'">':'');
+ const img=$('result').querySelector('img');if(img)img.onclick=()=>img.requestFullscreen();
+ $('next').textContent=index===plan.length-1?'Back to inputs ↗':'Next · '+plan[index+1][1]+' →';$('next').hidden=false;
+}
+$('go').onclick=()=>run(plan[index][0],index===5?$('link').value:undefined);$('infer').onclick=()=>run(plan[index][6]);$('next').onclick=()=>choose((index+1)%plan.length);
+window.addEventListener('load',()=>get('/init').then(data=>{config=data;$('go').disabled=false;plan.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML='<b>0'+(i+1)+'</b>'+s[1];b.onclick=()=>choose(i);$('nav').append(b)});choose(0)}).catch(e=>$('title').textContent=e.message));
+</script><script src='/lab.js'></script><script src='/jobs.js'></script></html>

@@ -72,6 +72,9 @@ def run(task, page=None, raw=None, samples=False, model=None, max_charge_usd=Non
     if task == "gemma":
         from src.llm import run_segments
         run_segments()
+    if task == "compare-speech":
+        from src.evaluation.compare_speech import compare_speech
+        print(compare_speech(ROOT).round(2).to_string(index=False))
     if task == "validate":
         issues = validate()
         for issue in issues:
@@ -109,7 +112,7 @@ if __name__ == "__main__":
     )
     parser.add_argument("--task", default="validate",
                         choices=["collect-comments", "prepare-comments", "text-report",
-                                 "collect-reels", "collect-images", "segment", "gemma",
+                                 "collect-reels", "collect-images", "segment", "gemma", "compare-speech",
                                  "validate", "audit", "text", "vision", "compare-vision", "restore-images", "speech", "all", "evaluate"])
     parser.add_argument("--page", help="Public Instagram URL for collect-images")
     parser.add_argument("--raw", type=Path, help="JSON export for prepare-comments")

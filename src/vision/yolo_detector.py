@@ -74,6 +74,20 @@ class YoloDetector:
                 label = model.names[int(box.cls)]
                 x1, y1, x2, y2 = [int(v) for v in box.xyxy[0]]
                 area = (x2 - x1) * (y2 - y1) / (width * height)
-                size = "small" if area < 0.05 else "medium" if area
+                size = "small" if area < 0.05 else "medium" if area < 0.25 else "large"
+                center = (x1 + x2) / 2
+                position = "left" if center < width / 3 else "right" if center > 2 * width / 3 else "center"
+                ObjectClass = type(label.title().replace(" ", ""), (DetectedObject,), {})
+                obj = ObjectClass(label, round(float(box.conf), 2), (x1, y1, x2, y2),
+                                  get_color(image.crop((x1, y1, x2, y2))), size, position)
+                objects.append(obj.to_dict())
+
+            results[file] = objects
+            result[keep].save(filename=str(annotated / file))  # draws the 3 boxes only
+
+        if not results and output == ROOT / "outputs":
+            raise ValueError("No images with three distinct detections.")
+        with open(output / "image_objects.json", "w", encoding="utf-8") as f:
+            json.dump(results, f, indent=2)
         print(len(results), "good images")
         return results

@@ -146,6 +146,10 @@ In R001 the reference uses a Lebanese construction for showing something to the 
 
 R004 had 125 edits across 242 words. R003 had 56 across 176. This difference motivates checking challenging segments against the original recording before changing the model.
 
+### Additional speech experiment
+
+On the same 835 reference words, Gemma 4 E2B made 355 word edits and Whisper large-v3 made 379. Most of the difference came from R004. Gemma also needed a fallback parser for 16 of 20 responses. See the [speech comparison](speech_comparison.md) for the five paired examples, scoring method and limitations.
+
 ### Responsibilities
 
 Zeinab developed comment preparation, classification and entity recognition. Reem developed image collection, detection, object representations and attribute extraction. Fatima developed the audio pipeline and speech evaluation and coordinated integration.
